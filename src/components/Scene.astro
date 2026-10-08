@@ -1,0 +1,9 @@
+---
+import { withBase } from '../lib/paths';
+interface Props { image: string; alt: string; eyebrow: string; title: string; class?: string; }
+const { image, alt, eyebrow, title, class: className = '' } = Astro.props;
+---
+<article class={`lazy-scene ${className}`}>
+  <img src={withBase(image)} alt={alt} />
+  <div><span>{eyebrow}</span><h3>{title}</h3><p><slot /></p></div>
+</article>

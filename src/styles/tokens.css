@@ -1,0 +1,6 @@
+:root {
+  --grass:#9fcf67; --grass-deep:#356c3c; --leaf:#2f6942; --butter:#fff9e8;
+  --cream:#fffdf6; --peach:#f4a66a; --orange:#d97944; --ink:#31543c;
+  --muted:#4f6752; --line:#dce9d3; --shadow:0 14px 34px rgba(73,113,66,.12);
+  --font:"Noto Sans SC","PingFang SC","Microsoft YaHei",Arial,sans-serif;
+}

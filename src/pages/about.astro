@@ -1,0 +1,58 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { profile } from '../data/profile';
+import { withBase } from '../lib/paths';
+---
+<BaseLayout title="关于我" pageClass="about-page" description="认识小红：从四川南充到北京，从 AI 教育现场到用 AI 和代码做自己的作品。">
+  <section class="about-timeline-hero" aria-labelledby="about-title">
+    <div class="about-timeline-hero-inner container">
+      <figure class="about-timeline-portrait">
+        <img src={withBase('/images/avatar.jpg')} alt="小红的头像" />
+        <figcaption>Hi，我是小红。</figcaption>
+      </figure>
+      <div class="about-timeline-intro">
+        <p class="about-timeline-eyebrow">{profile.hero.eyebrow}</p>
+        <h1 id="about-title">{profile.hero.title}</h1>
+        <ul class="about-facts" aria-label="小红的个人信息">
+          {profile.facts.map((fact) => <li>{fact}</li>)}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="about-journey container" aria-labelledby="journey-title">
+    <header class="about-journey-heading">
+      <p>MY TIMELINE</p>
+      <h2 id="journey-title">{profile.timelineTitle}</h2>
+      <span>{profile.timelineLead}</span>
+    </header>
+
+    <ol class="about-timeline-list">
+      {profile.timeline.map((item, index) => (
+        <li class="about-timeline-entry">
+          <div class="about-timeline-time"><span>{String(index + 1).padStart(2, '0')}</span><time>{item.time}</time></div>
+          <span class="about-timeline-dot" aria-hidden="true"></span>
+          <article class="about-timeline-copy">
+            <h3>{item.title}</h3>
+            {item.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+          </article>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <section class="about-off-timeline" aria-labelledby="off-timeline-title">
+    <div class="about-off-timeline-inner container">
+      <div class="about-off-copy">
+        <p class="about-off-kicker">{profile.offTimeline.kicker}</p>
+        <h2 id="off-timeline-title">{profile.offTimeline.title}</h2>
+        {profile.offTimeline.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+        <p class="about-timeline-closing">{profile.closing}</p>
+      </div>
+      <figure class="about-off-photo">
+        <img src={withBase('/images/lazy-sheep/swing.jpg')} alt="荡秋千的懒羊羊" />
+        <figcaption>偶尔认真，也经常想偷个懒。</figcaption>
+      </figure>
+    </div>
+  </section>
+</BaseLayout>

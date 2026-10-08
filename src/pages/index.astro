@@ -1,0 +1,23 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ProjectHouse from '../components/ProjectHouse.astro';
+import Scene from '../components/Scene.astro';
+import { aboutProject, projects } from '../data/projects';
+import { withBase } from '../lib/paths';
+const homeProjects = [aboutProject, ...projects];
+---
+<BaseLayout pageClass="home-page">
+  <section id="indexCard" class="pasture-home" aria-label="小红的个人空间介绍">
+    <div class="pasture-cloud cloud-a" aria-hidden="true"></div><div class="pasture-cloud cloud-b" aria-hidden="true"></div>
+    <div class="pasture-container">
+      <div class="pasture-copy"><p class="pasture-kicker">一片慢慢长大的灵感草地</p><h1>小红的<br /><em>个人空间</em></h1><p class="pasture-lead">喜欢探索新鲜事物，也喜欢去不同的城市走走。</p><div class="pasture-actions"><a class="pasture-btn primary" href="#articles"><span class="pasture-btn-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 20V10m0 4c-4.2 0-6.8-2.2-7.4-6.5 4.3-.4 6.9 1.7 7.4 6.5Zm0-3c4.2 0 6.8-2.2 7.4-6.5-4.3-.4-6.9 1.7-7.4 6.5Z" /></svg></span>去草地里逛逛</a><a class="pasture-btn quiet" href={withBase('/about/')}><span class="pasture-btn-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M9 10h.01M15 10h.01M8.8 14.2c1.8 2.1 4.6 2.1 6.4 0" /></svg></span>认识小红</a></div><div class="pasture-note"><span>☁</span> 不着急，灵感会慢慢长出来。</div></div>
+      <div class="pasture-portrait-wrap"><div class="pasture-sun" aria-hidden="true"></div><div class="pasture-daisy daisy-one" aria-hidden="true">✿</div><div class="pasture-daisy daisy-two" aria-hidden="true">✿</div><div class="pasture-avatar-ring"><img src={withBase('/images/avatar.jpg')} alt="小红的头像" /></div><figure class="pasture-energy-card"><img src={withBase('/images/lazy-sheep/hello.jpg')} alt="挥手的懒羊羊" /><figcaption><span>今日元气</span><strong>今天也要元气一点点</strong></figcaption></figure></div>
+    </div><div class="pasture-hill hill-back" aria-hidden="true"></div><div class="pasture-hill hill-front" aria-hidden="true"></div>
+  </section>
+  <div class="home-lower-flower-field" aria-hidden="true">
+    <span class="flower-spark flower-pink">✿</span><span class="flower-spark flower-yellow">✿</span><span class="flower-spark flower-lilac">✿</span><span class="flower-spark flower-blue">✿</span><span class="flower-spark flower-peach">✿</span><span class="flower-spark flower-mint">✿</span><span class="flower-spark flower-pink">✿</span><span class="flower-spark flower-yellow">✿</span>
+  </div>
+  <section class="pasture-intro container"><div class="pasture-section-heading"><span class="pasture-label">小红的草地告示牌</span><h2><span class="heading-accent">这里</span>都有什么？</h2><p>不只是作品集，也收着我一路试出来的小发现。</p></div><div class="pasture-traits"><div class="pasture-trait"><span>💡</span><div><b>小产品</b><p>用 AI 做的各种有意思的项目</p></div></div><div class="pasture-trait"><span>✍️</span><div><b>文章与思考</b><p>想到什么，就留下一点什么</p></div></div><div class="pasture-trait"><span>🎬</span><div><b>视频记录</b><p>把过程、踩坑和收获慢慢讲出来</p></div></div><div class="pasture-trait"><span>🌱</span><div><b>折腾日常</b><p>不是会了才做，是做了才会</p></div></div></div></section>
+  <section class="lazy-scenes container"><div class="pasture-section-heading"><span class="pasture-label">小红的创作节奏</span><h2><span class="heading-accent">慢一点，</span>也在认真发光</h2><p>有灵感的时候全力以赴，累了就去晒晒太阳。</p></div><div class="lazy-scene-grid"><Scene class="lazy-effort" image="/images/lazy-sheep/effort.jpg" alt="努力举杠铃的懒羊羊" eyebrow="灵感来啦" title="把想法练成作品">不用等准备好，边做边学，也能一点点变厉害。</Scene><Scene class="lazy-rest" image="/images/lazy-sheep/rest.jpg" alt="躲在被窝里的懒羊羊" eyebrow="休息一下" title="慢慢来也没关系">保留好奇心，也留一点松弛给自己。</Scene><Scene class="lazy-smile" image="/images/lazy-sheep/smile.jpg" alt="开心比耶的懒羊羊" eyebrow="完成啦" title="给自己一个大大的耶">每一个小项目，都是值得庆祝的小成就。</Scene></div></section>
+  <section id="articles" class="sheep-portfolio container"><div class="pasture-section-heading"><span class="pasture-label">小红的作品小屋</span><h2><span class="heading-accent">每一个想法，</span>都有一间小屋</h2><p>这些想法大多来自日常生活和工作中遇见的真实问题，推开门，就能看看它们后来长成了什么。</p></div><div class="house-village">{homeProjects.map((project) => <ProjectHouse project={project} action={project === aboutProject ? '推门认识我' : project.title === '风里有约' ? '走进这间小屋' : '推门去看看'} />)}</div><div class="portfolio-more portfolio-more-note"><span>这里就是完整的作品空间。</span><b>新的想法，也会继续长成新的小屋。</b></div></section>
+</BaseLayout>

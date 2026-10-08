@@ -1,0 +1,12 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { withBase } from '../lib/paths';
+const redirectUrl = withBase('/#articles');
+---
+<BaseLayout title="作品" pageClass="works-redirect-page">
+  <section class="works-redirect container" aria-live="polite">
+    <p>作品已经回到首页的小屋里。</p>
+    <a href={withBase('/#articles')}>去作品小屋看看 →</a>
+  </section>
+  <script is:inline define:vars={{ redirectUrl }}>window.location.replace(redirectUrl);</script>
+</BaseLayout>
