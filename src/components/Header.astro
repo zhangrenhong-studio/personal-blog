@@ -1,21 +1,39 @@
 ---
-import { withBase } from '../lib/paths';
-const items = [{"id":"home","label":"首页","href":"/"},{"id":"work","label":"作品","href":"/#articles"},{"id":"journal","label":"随笔","href":"/#journal"},{"id":"life","label":"生活","href":"/#life"},{"id":"user","label":"关于","href":"/about/"}];
+import { basePath, withBase } from '../lib/paths';
+const pathname = Astro.url.pathname;
+const items = [
+  { label: '首页', href: '/', icon: 'home' },
+  { label: '关于', href: '/about/', icon: 'user' },
+  { label: '作品', href: '/#articles', icon: 'work' },
+] as const;
+const active = (href: string) => href === '/' ? pathname === `${basePath}/` : !href.includes('#') && pathname.startsWith(withBase(href));
 ---
-<header class="navbar-fixed"><nav id="headNav" aria-label="主导航"><div id="navContainer" class="container"><a class="brand-logo" href={withBase('/')} aria-label="小红的个人空间首页"><span>小红的个人空间</span></a><ul class="nav-menu">{items.map(item => <li><a data-nav-item={item.id} href={withBase(item.href)}>{item.label}</a></li>)}</ul><details class="mobile-nav"><summary aria-label="打开导航菜单"><svg class="hamburger" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14M5 12h14M5 17h14"/></svg></summary><div class="mobile-nav-panel">{items.map(item => <a data-nav-item={item.id} href={withBase(item.href)}>{item.label}</a>)}</div></details></div></nav></header>
-<script is:inline>(() => {
-  const base = '/personal-blog';
-  function syncNavState() {
-    const root = location.pathname === base + '/';
-    const section = {'#articles':'work','#journal':'journal','#life':'life'}[location.hash];
-    const current = root ? (section || 'home') : location.pathname.startsWith(base + '/about') ? 'user' : '';
-    document.querySelectorAll('[data-nav-item]').forEach(link => {
-      const selected = link.getAttribute('data-nav-item') === current;
-      link.classList.toggle('active', selected);
-      if(selected) link.setAttribute('aria-current', 'page'); else link.removeAttribute('aria-current');
-    });
-    document.querySelectorAll('.mobile-nav[open]').forEach(menu => menu.removeAttribute('open'));
-  }
-  syncNavState();
-  addEventListener('hashchange', syncNavState);
-})();</script>
+<header class="navbar-fixed">
+  <nav id="headNav" aria-label="主导航">
+    <div id="navContainer" class="container">
+      <a class="brand-logo" href={withBase('/')} aria-label="小红的个人空间首页"><span>小红的个人空间</span></a>
+      <ul class="nav-menu">
+        {items.map((item) => <li><a class:list={{active: active(item.href)}} data-nav-item={item.icon} href={withBase(item.href)}><span class="nav-icon" aria-hidden="true">{item.icon === 'home' && <svg viewBox="0 0 24 24"><path d="m4 10 8-6.5 8 6.5v9.5h-5.5v-6h-5v6H4Z" /></svg>}{item.icon === 'user' && <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M5.5 20c.5-4.2 2.7-6.5 6.5-6.5s6 2.3 6.5 6.5"/></svg>}{item.icon === 'work' && <svg viewBox="0 0 24 24"><rect x="3.5" y="7" width="17" height="12.5" rx="2.5"/><path d="M8.5 7V5.5c0-1 .8-1.8 1.8-1.8h3.4c1 0 1.8.8 1.8 1.8V7M3.5 12.5h17M10 12.5v2h4v-2"/></svg>}</span>{item.label}</a></li>)}
+      </ul>
+      <details class="mobile-nav">
+        <summary aria-label="打开导航菜单"><svg class="hamburger" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14M5 12h14M5 17h14" /></svg></summary>
+        <div class="mobile-nav-panel">{items.map((item) => <a class:list={{active: active(item.href)}} data-nav-item={item.icon} href={withBase(item.href)}>{item.label}</a>)}</div>
+      </details>
+    </div>
+  </nav>
+</header>
+<script is:inline>
+  (() => {
+    const base = '/personal-blog';
+    const syncNavState = () => {
+      const isWorks = location.pathname === `${base}/` && location.hash === '#articles';
+      document.querySelectorAll('[data-nav-item]').forEach((link) => {
+        const item = link.getAttribute('data-nav-item');
+        const isHome = location.pathname === `${base}/` && !isWorks;
+        link.classList.toggle('active', item === 'work' ? isWorks : item === 'home' ? isHome : item === 'user' && location.pathname.startsWith(`${base}/about`));
+      });
+    };
+    syncNavState();
+    addEventListener('hashchange', syncNavState);
+  })();
+</script>

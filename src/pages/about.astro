@@ -1,6 +1,86 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { withBase } from '../lib/paths';
 ---
-<BaseLayout title="写给来访者的一封信" pageClass="about-page about-letter-page" description="小红写给每一位来访者的一封信：关于兴趣、创作和生活。">
-<div class="letter-scene"><span class="letter-doodle letter-doodle-one" aria-hidden="true">✦</span><span class="letter-doodle letter-doodle-two" aria-hidden="true">○</span><article class="letter-paper" aria-labelledby="letter-title"><div class="letter-topline"><p>TO：偶然来到这里的你</p></div><div class="letter-content"><div class="letter-intro"><div><h1 id="letter-title">嗨，你好呀，我是小红。</h1><p>一个喜欢探索新鲜事物、偶尔有些奇思妙想的 00 后。</p><p>目前在做产品相关的工作，也喜欢在工作之外折腾一些有意思的东西。接触 AI 之后，发现很多以前只停留在脑海里的想法，也可以一点点变成现实。</p><div class="meadow-tags"><span>喜欢探索</span><span>AI 与创造</span><span>City Walk</span><span>小说</span></div></div><figure class="letter-portrait"><div class="letter-tape" aria-hidden="true"></div><img src="/personal-blog/images/avatar.jpg" alt="小红的头像"/><figcaption>这是我，小红。</figcaption></figure></div><p>虽然有时候做出来的东西不太成熟，但我还挺享受这个从无到有的过程。</p><div class="letter-life"><div class="letter-life-copy"><p class="letter-life-label">关于生活</p><p>喜欢去不同的城市走走，也喜欢没有明确目的地的 City Walk。看看陌生的街道、路边的小店，还有不同城市的日落。</p><p>喜欢看小说，喜欢可爱的东西。偶尔充满干劲，偶尔也只想像懒羊羊一样，躺着什么都不做。</p></div><figure class="letter-sheep"><img src="/personal-blog/images/lazy-sheep/swing.jpg" alt="荡秋千的懒羊羊"/><figcaption>偶尔也想什么都不做。</figcaption></figure></div><div class="meadow-about-note"><h2>关于这片草地</h2><p>建这个网站没有什么特别宏大的目的，只是想在互联网的某个角落，拥有一片属于自己的小天地。</p><p>这里收着我做过的小产品、突然冒出来的想法，也会记录一些生活中的小事。不一定每个想法都会有结果，就当是给自己留下一点痕迹，等以后再回头看看。</p></div><p>很高兴认识你，也欢迎你在这里随便逛逛。</p><footer class="letter-signoff"><p>祝你今天有个好心情。</p><div class="letter-signature"><span>小红 ♡</span></div></footer><a class="meadow-back" href="/personal-blog/">← 回到草地</a></div></article></div>
+<BaseLayout
+  title="写给来访者的一封信"
+  pageClass="about-page about-letter-page"
+  description="小红写给每一位来访者的一封信：关于产品、真实使用，也关于生活。"
+>
+  <div class="letter-scene">
+    <span class="letter-doodle letter-doodle-one" aria-hidden="true">✦</span>
+    <span class="letter-doodle letter-doodle-two" aria-hidden="true">○</span>
+
+    <article class="letter-paper" aria-labelledby="letter-title">
+      <div class="letter-topline">
+        <p>TO：第一次来到这里的你</p>
+      </div>
+
+      <div class="letter-content">
+        <div class="letter-intro">
+          <div>
+            <h1 id="letter-title">嗨，你好呀，我是小红。</h1>
+            <p>00 后，四川人。2024 年毕业后到北京工作，也是在进入第一家公司后，我开始真正接触 AI。</p>
+            <p>
+              这几年，我做过产品，也做过运营 —— 找工具、聊合作、设计页面、搭智能体、做教程，也会直接陪着用户解决问题。对我来说，产品不是做完就结束了，它被用起来的那一刻才真正开始。
+            </p>
+          </div>
+        <figure class="letter-portrait">
+          <div class="letter-tape" aria-hidden="true"></div>
+          <img src={withBase('/images/avatar.jpg')} alt="小红的头像" />
+          <figcaption>这是我，小红。</figcaption>
+        </figure>
+        </div>
+
+        <p>
+          我参与的第一个 AI 项目，是面向中小学老师的<strong class="letter-project-name">教师 AI 工具平台</strong>。把不同的 AI 工具接进平台里：找合适的产品、联系合作方、跟进接入，也参与页面和小产品设计。后来用 Dify 搭过智能体，做过老师可以直接跟着操作的教学视频。
+        </p>
+
+        <p>
+          再后来，是<strong class="letter-project-name">学生 AI 数字人平台</strong> —— 我经历得最完整的一段。从产品刚开始建设时就参与，后来在学校驻点了三个月。
+        </p>
+
+        <p>
+          那三个月，我每天面对的都是很具体的问题：老师不会操作，我陪着一起解决；记录使用过程中的问题，反馈给团队进行迭代；为了让产品真的进入课堂，我参与过初一语文和数学公开课的课堂设计与组织。
+        </p>
+
+        <p>
+          也是那三个月，让我第一次真正看到产品被使用的样子：一个功能做出来了，不代表老师就会用；产品回答了问题，也不代表这个回答一定适合课堂。
+        </p>
+
+        <p>
+          之后，我参与了一个基于 Hermes 架构的<strong class="letter-project-name">C 端智能体平台</strong>。在这里做了更多用户运营的事：制作产品教程、和用户一对一沟通、解决使用问题、辅助用户完成具体任务的 Skill，还参与了<strong>三期夏令营</strong>。
+        </p>
+
+        <p>
+          现在，我在做 AI 心理教育产品。这是一段还在生长中的经历 —— 等它长出更多故事，我再讲给你听。
+        </p>
+
+        <div class="letter-life">
+          <div class="letter-life-copy">
+            <p class="letter-life-label">工作之外</p>
+            <p>
+              我喜欢 City Walk。到不同的街区走走，看看路边的人、窗户和小店。也许这和做产品有一点像——先放慢一点，再看看真实发生了什么。
+            </p>
+          </div>
+          <figure class="letter-sheep">
+            <img src={withBase('/images/lazy-sheep/swing.jpg')} alt="荡秋千的懒羊羊" />
+            <figcaption>偶尔也想什么都不做。</figcaption>
+          </figure>
+        </div>
+
+        <p>
+          差不多就是这些。很高兴认识你，也欢迎你继续在这里逛逛。
+        </p>
+
+        <footer class="letter-signoff">
+          <p>祝你今天也有一点好心情。</p>
+          <div class="letter-signature">
+            <span>小红</span>
+          </div>
+        </footer>
+
+      </div>
+    </article>
+  </div>
 </BaseLayout>
