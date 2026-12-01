@@ -4,8 +4,8 @@ A static Astro + TypeScript rebuild of Xiaohong's public portfolio. It preserves
 
 ## Routes
 
-- `/` — home meadow, scenes, and project houses
-- `/about/` — profile and work story
+- `/` — home meadow, four section links, project houses, journal and life notes
+- `/about/` — short personal letter
 - `/works/` — compatibility redirect to the homepage project section
 - `/fengliyouyue/` — product case study
 
@@ -18,7 +18,7 @@ npm run check
 npm run build
 ```
 
-The build is static and creates `dist/`. There is no backend, authentication, search, dark mode, admin panel, or persistence.
+The build is static and creates `dist/`. Meadow 2.0 adds seasonal colors, sheep interaction and random navigation with no backend; edit the notes in `src/pages/index.astro`. The public assets `meadow-v2.css` and `meadow-v2.js` are copied by Astro. There is no backend, authentication, search, dark mode, admin panel, or persistence.
 
 ## GitHub Pages deployment
 

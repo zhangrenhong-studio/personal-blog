@@ -4,7 +4,7 @@ import Footer from '../components/Footer.astro';
 import '../styles/index.css';
 import { withBase } from '../lib/paths';
 interface Props { title?: string; description?: string; pageClass?: string; }
-const { title, description = '技术爱好者 | 内容创作者', pageClass = '' } = Astro.props;
+const { title, description = '小红的灵感草地：作品、随笔与生活碎片', pageClass = '' } = Astro.props;
 const pageTitle = title ? `${title} | 小红的个人空间` : '小红的个人空间';
 ---
 <!doctype html>
@@ -16,6 +16,7 @@ const pageTitle = title ? `${title} | 小红的个人空间` : '小红的个人�
     <meta name="theme-color" content="#fffdf6" />
     <link rel="icon" type="image/png" href={withBase('/favicon.png')} />
     <title>{pageTitle}</title>
+  <link rel="stylesheet" href={withBase('/meadow-v2.css')} />
   </head>
   <body class={pageClass}>
     <Header />
@@ -36,5 +37,6 @@ const pageTitle = title ? `${title} | 小红的个人空间` : '小红的个人�
         window.setTimeout(() => heart.remove(), 1900);
       });
     </script>
+  <script is:inline src={withBase('/meadow-v2.js')} defer></script>
   </body>
 </html>

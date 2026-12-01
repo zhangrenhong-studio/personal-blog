@@ -15,4 +15,4 @@ export const projects: Project[] = [
   { title: '风里约行', category: '旅行社交', description: '围绕城市空闲时间和轻同行邀约，探索一次“想出发”如何真正发生。', href: 'https://zhangrenhong-studio.github.io/fengli-youyue/preview-v3/', external: true, tone: 'meadow' },
 ];
 
-export const aboutProject: Project = { title: '认识小红', category: '我的小角落', description: '从北漂、教育产品到日常兴趣，写一点真实的我，也记录我正在成为的人。', href: '/about/', tone: 'lilac' };
+export const aboutProject: Project = { title: '认识小红', category: '我的小角落', description: '关于兴趣、创作和生活的一封简单来信。', href: '/about/', tone: 'lilac' };
