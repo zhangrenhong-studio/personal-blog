@@ -36,7 +36,10 @@ if (bed && button && flowers && template && instruction && gardenStatus) {
     flower.style.setProperty('--flower-y', `${y}%`);
     flower.style.setProperty('--flower-size', `${32 + count % 4 * 3}px`);
     flower.style.setProperty('--flower-height', `${70 + count % 5 * 7}px`);
-    flower.style.setProperty('--flower-tilt', `${[-9, 9, -4, 6][count % 4]}deg`);
+    const lean = [-5, 3, -2, 5, 0, -4, 4][count % 7];
+    flower.style.setProperty('--flower-tilt', String(lean) + 'deg');
+    flower.style.setProperty('--stem-direction', lean < 0 ? '-1' : '1');
+    flower.style.setProperty('--flower-bend', String([.40, .60, .48, .54, .36, .63][count % 6]));
     flowers.append(flower);
 
     gardenStatus.textContent = `你种下了一朵${variety.name}的小花。`;

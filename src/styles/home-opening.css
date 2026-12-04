@@ -284,33 +284,58 @@
 
 .home-garden-bed::before,
 .home-garden-bed::after {
+  inset: 44% 2% 0;
+  background:
+    radial-gradient(ellipse 16% 35% at 13% 76%, #aac18f64, transparent),
+    radial-gradient(ellipse 14% 31% at 34% 76%, #b7c79973, transparent),
+    radial-gradient(ellipse 13% 24% at 49% 82%, #b8ca9875, transparent),
+    radial-gradient(ellipse 16% 27% at 64% 74%, #a2bb8760, transparent),
+    radial-gradient(ellipse 17% 34% at 83% 80%, #afc59178, transparent);
+}
+
+.home-garden-grass {
   position: absolute;
-  z-index: -1;
-  content: '';
+  inset: 0;
   pointer-events: none;
 }
 
-.home-garden-bed::before {
-  inset: 16% -3% 1%;
-  mask-image:
-    linear-gradient(to right, transparent, #000 10%, #000 89%, transparent),
-    linear-gradient(to bottom, transparent, #000 24%, #000 71%, transparent);
-  mask-composite: intersect;
-  background:
-    radial-gradient(ellipse 48% 43% at 26% 65%, #dce8bfde, transparent),
-    radial-gradient(ellipse 50% 47% at 73% 69%, #cfdfa9bc, transparent),
-    radial-gradient(ellipse 51% 20% at 51% 88%, #c5da9c99, transparent);
+.home-garden-grass span {
+  position: absolute;
+  top: var(--grass-y);
+  left: var(--grass-x);
+  width: calc(29px * var(--garden-scale, 1));
+  height: calc(18px * var(--garden-scale, 1));
+  opacity: .66;
+  transform: translate(-50%, -100%) rotate(var(--grass-angle));
+  transform-origin: 50% 100%;
 }
 
-.home-garden-bed::after {
-  inset: 61% 7% 10%;
-  border-radius: 48% 52% 55% 45%;
-  background:
-    radial-gradient(ellipse 12px 4px at 6% 75%, #97b27964 0 75%, transparent 100%),
-    radial-gradient(ellipse 17px 5px at 30% 40%, #a0b97d69 0 75%, transparent 100%),
-    radial-gradient(ellipse 11px 4px at 48% 82%, #8fa97159 0 75%, transparent 100%),
-    radial-gradient(ellipse 17px 6px at 69% 62%, #9db37762 0 75%, transparent 100%),
-    radial-gradient(ellipse 12px 5px at 92% 65%, #9ab57663 0 75%, transparent 100%);
+.home-garden-grass span:nth-child(even) {
+  scale: .78 1.22;
+  opacity: .55;
+}
+
+.home-garden-grass span::before,
+.home-garden-grass span::after {
+  position: absolute;
+  bottom: 0;
+  width: 24%;
+  height: 90%;
+  border-radius: 90% 0 66% 14%;
+  background: linear-gradient(160deg, #9fba78, #748d59);
+  transform-origin: 50% 100%;
+  content: '';
+}
+
+.home-garden-grass span::before {
+  left: 38%;
+  transform: rotate(-36deg) skewY(4deg);
+}
+
+.home-garden-grass span::after {
+  right: 37%;
+  height: 71%;
+  transform: rotate(29deg);
 }
 
 .home-garden-flowers {
@@ -322,8 +347,9 @@
 .garden-flower {
   --flower-petal: #fff9e6;
   --flower-shade: #e7dcc2;
-  --flower-pollen: #d8ae49;
+  --flower-pollen: #c69b4c;
   --bloom-size: calc(var(--flower-size) * var(--garden-scale, 1));
+  --stem-width: calc(var(--bloom-size) * var(--flower-bend, .48));
   position: absolute;
   top: var(--flower-y);
   left: var(--flower-x);
@@ -333,9 +359,28 @@
   transform-origin: bottom center;
 }
 
+.garden-flower:nth-child(4n + 1) {
+  --bloom-rotation: -9deg;
+  --bloom-face: .86;
+}
+
+.garden-flower:nth-child(4n + 2) {
+  --bloom-rotation: 12deg;
+  --bloom-face: .95;
+}
+
+.garden-flower:nth-child(4n + 3) {
+  --bloom-rotation: 4deg;
+  --bloom-face: .90;
+}
+
+.garden-flower:nth-child(4n + 4) {
+  --bloom-rotation: -16deg;
+}
+
 .garden-flower--peach {
-  --flower-petal: #e8a09c;
-  --flower-shade: #cb7674;
+  --flower-petal: #e1a399;
+  --flower-shade: #ba756a;
   --flower-pollen: #925b51;
 }
 
@@ -346,8 +391,8 @@
 }
 
 .garden-flower--lilac {
-  --flower-petal: #c1add6;
-  --flower-shade: #9b84ba;
+  --flower-petal: #baa8ce;
+  --flower-shade: #8d7da7;
 }
 
 .garden-flower--blue {
@@ -358,66 +403,125 @@
 
 .garden-flower-stem {
   position: absolute;
-  inset: 18% auto 0 50%;
-  width: clamp(2px, calc(var(--bloom-size) * .062), 3px);
-  border-radius: 99px;
-  background: linear-gradient(90deg, #668653, #90a975);
-}
-
-.garden-flower-stem::before,
-.garden-flower-stem::after {
-  position: absolute;
-  width: calc(var(--bloom-size) * .53);
-  height: calc(var(--bloom-size) * .24);
-  border-radius: 95% 8% 93% 8%;
-  background: linear-gradient(158deg, #a6ba83, #8aa86a 58%, #78965b);
-  content: '';
+  inset: var(--stem-top, calc(var(--bloom-size) * .53)) auto 0 50%;
+  width: var(--stem-width);
+  transform: scaleX(var(--stem-direction, 1));
+  transform-origin: left bottom;
 }
 
 .garden-flower-stem::before {
-  bottom: 23%;
-  right: 0;
-  transform: rotate(27deg);
+  position: absolute;
+  inset: 0;
+  border-left: clamp(1px, calc(var(--bloom-size) * .052), 2.5px) solid var(--stem-color, #78945e);
+  border-radius: 98% 0 0 13% / 87% 0 0 13%;
+  content: '';
 }
 
-.garden-flower-stem::after {
-  bottom: 44%;
-  left: 1px;
-  transform: rotate(-20deg);
+.garden-flower-leaf {
+  position: absolute;
+  bottom: var(--leaf-level, 20%);
+  left: calc(var(--stem-width) * var(--leaf-anchor, .04));
+  width: calc(var(--bloom-size) * var(--leaf-width, .49) * var(--leaf-scale, 1));
+  height: calc(var(--bloom-size) * var(--leaf-height, .22) * var(--leaf-scale, 1));
+  border-radius: 19% 96% 24% 73% / 52% 90% 19% 57%;
+  clip-path: var(--leaf-shape, none);
+  background:
+    linear-gradient(165deg, transparent 44%, #e2edc35b 48%, transparent 58%),
+    linear-gradient(153deg, var(--leaf-light, #a7bc86), var(--leaf-dark, #6d9259));
+  transform: translateY(32%) scaleX(var(--leaf-side, 1)) rotate(var(--leaf-angle, -22deg));
+  transform-origin: 0 68%;
 }
+
+.garden-flower-leaf:nth-child(1) { --leaf-side: -1; --leaf-angle: -29deg; }
+.garden-flower-leaf:nth-child(2) { --leaf-level: 39%; --leaf-anchor: .12; --leaf-angle: -38deg; --leaf-scale: .91; }
+.garden-flower-leaf:nth-child(3) { --leaf-level: 62%; --leaf-anchor: .27; --leaf-side: -1; --leaf-angle: -23deg; --leaf-scale: .61; }
+
+.garden-flower--daisy .garden-flower-leaf:nth-child(2) { --leaf-level: 28%; --leaf-anchor: .07; --leaf-angle: -16deg; }
+.garden-flower--daisy .garden-flower-leaf:nth-child(3) { opacity: .80; --leaf-level: 51%; --leaf-anchor: .19; }
+
+.garden-flower--poppy {
+  --stem-color: #71895b;
+  --leaf-light: #a3b98e;
+  --leaf-dark: #627d54;
+  --leaf-width: .60;
+  --leaf-height: .30;
+  --leaf-shape: polygon(0 57%, 15% 40%, 10% 24%, 27% 29%, 29% 10%, 42% 22%, 52% 4%, 61% 16%, 74% 4%, 80% 16%, 100% 12%, 87% 45%, 89% 54%, 75% 62%, 76% 75%, 62% 74%, 50% 93%, 42% 84%, 26% 88%, 24% 71%, 9% 71%);
+}
+
+.garden-flower--poppy .garden-flower-leaf:nth-child(2) { --leaf-level: 48%; --leaf-anchor: .19; }
+.garden-flower--poppy .garden-flower-leaf:nth-child(3) { --leaf-level: 74%; --leaf-anchor: .39; --leaf-scale: .53; }
+
+.garden-flower--cup {
+  --leaf-light: #adbd7c;
+  --leaf-dark: #78945b;
+  --leaf-width: .54;
+  --leaf-height: .32;
+  --leaf-shape: polygon(0 64%, 18% 48%, 15% 22%, 26% 13%, 42% 23%, 49% 4%, 66% 4%, 71% 22%, 88% 19%, 100% 33%, 94% 58%, 70% 72%, 65% 87%, 41% 92%, 24% 73%);
+}
+
+.garden-flower--cup .garden-flower-leaf:nth-child(1) { --leaf-level: 14%; --leaf-anchor: .02; }
+.garden-flower--cup .garden-flower-leaf:nth-child(3) { display: none; }
+
+.garden-flower--spike {
+  --stem-color: #84916a;
+  --stem-top: calc(var(--bloom-size) * .97);
+  --leaf-light: #a7ac85;
+  --leaf-dark: #687e58;
+  --leaf-width: .62;
+  --leaf-height: .13;
+}
+
+.garden-flower--spike .garden-flower-leaf:nth-child(1) { --leaf-angle: -53deg; }
+.garden-flower--spike .garden-flower-leaf:nth-child(3) { --leaf-level: 51%; --leaf-anchor: .19; --leaf-angle: -47deg; }
+
+.garden-flower--bell {
+  --stem-color: #718d6c;
+  --stem-top: calc(var(--bloom-size) * .69);
+  --leaf-light: #9bb77f;
+  --leaf-dark: #6c9065;
+  --leaf-width: .63;
+  --leaf-height: .26;
+}
+
+.garden-flower--bell .garden-flower-leaf:nth-child(2) { --leaf-level: 56%; --leaf-anchor: .22; --leaf-angle: -24deg; }
+.garden-flower--bell .garden-flower-leaf:nth-child(3) { --leaf-level: 36%; --leaf-anchor: .11; }
 
 .garden-flower-head {
   position: absolute;
-  inset: 0 0 auto;
+  top: 0;
+  left: calc(50% - var(--bloom-size) / 2 + var(--stem-width) * var(--stem-direction, 1));
   width: 100%;
   aspect-ratio: 1;
   transform-origin: 50% 58%;
-  filter: drop-shadow(0 2px 1px #6c574426);
+  rotate: var(--bloom-rotation, 0deg);
+  scale: var(--bloom-face, 1) 1;
+  filter: drop-shadow(0 1px 1px #6c574411);
 }
 
 .garden-flower--daisy .garden-flower-head {
   background:
-    radial-gradient(circle at 47% 47%, #f8db7e 0 7%, transparent 9%),
-    radial-gradient(circle at 50% 49%, var(--flower-pollen) 0 15%, #c09844 16% 19%, transparent 20%),
-    radial-gradient(ellipse 11% 27% at 50% 23%, var(--flower-petal) 85%, var(--flower-shade) 96%, transparent 100%),
-    radial-gradient(ellipse 13% 23% at 69% 30%, var(--flower-petal) 87%, var(--flower-shade) 97%, transparent 100%),
-    radial-gradient(ellipse 24% 11% at 76% 49%, var(--flower-petal) 87%, var(--flower-shade) 97%, transparent 100%),
-    radial-gradient(ellipse 14% 21% at 69% 68%, var(--flower-petal) 88%, var(--flower-shade) 98%, transparent 100%),
-    radial-gradient(ellipse 11% 26% at 50% 75%, var(--flower-petal) 88%, var(--flower-shade) 98%, transparent 100%),
-    radial-gradient(ellipse 14% 21% at 31% 68%, var(--flower-petal) 88%, var(--flower-shade) 98%, transparent 100%),
-    radial-gradient(ellipse 24% 11% at 24% 49%, var(--flower-petal) 88%, var(--flower-shade) 98%, transparent 100%),
-    radial-gradient(ellipse 13% 23% at 31% 30%, var(--flower-petal) 88%, var(--flower-shade) 98%, transparent 100%);
+    radial-gradient(circle at 44% 43%, #f5d785 0 6%, transparent 9%),
+    radial-gradient(ellipse 18% 16% at 48% 47%, var(--flower-pollen) 0 78%, #b18d45 90%, transparent 100%),
+    radial-gradient(ellipse 9% 24% at 44% 25%, var(--flower-petal) 70%, var(--flower-shade) 95%, transparent 100%),
+    radial-gradient(ellipse 12% 21% at 62% 25%, #fffdf0 74%, var(--flower-shade) 94%, transparent 100%),
+    radial-gradient(ellipse 24% 10% at 71% 39%, var(--flower-petal) 78%, var(--flower-shade) 96%, transparent 100%),
+    radial-gradient(ellipse 24% 10% at 73% 55%, #fff9e4 72%, var(--flower-shade) 98%, transparent 100%),
+    radial-gradient(ellipse 13% 22% at 64% 66%, var(--flower-petal) 79%, var(--flower-shade) 96%, transparent 100%),
+    radial-gradient(ellipse 10% 24% at 45% 72%, #fffdf1 72%, var(--flower-shade) 98%, transparent 100%),
+    radial-gradient(ellipse 14% 17% at 31% 63%, var(--flower-petal) 71%, var(--flower-shade) 94%, transparent 100%),
+    radial-gradient(ellipse 22% 10% at 26% 48%, #fffcec 71%, var(--flower-shade) 98%, transparent 100%),
+    radial-gradient(ellipse 17% 12% at 29% 32%, var(--flower-petal) 71%, var(--flower-shade) 98%, transparent 100%);
 }
 
 .garden-flower--poppy .garden-flower-head {
+  aspect-ratio: 1.13;
   background:
-    radial-gradient(circle at 45% 47%, #ecc18a 0 3%, transparent 5%),
-    radial-gradient(circle at 56% 52%, #ecc18a 0 3%, transparent 5%),
-    radial-gradient(circle at 51% 55%, var(--flower-pollen) 0 14%, transparent 16%),
-    radial-gradient(ellipse 30% 24% at 52% 71%, #e7a096 0 70%, var(--flower-shade) 96%, transparent 100%),
-    radial-gradient(ellipse 28% 29% at 27% 54%, #f0b0a7 0 68%, var(--flower-shade) 97%, transparent 100%),
-    radial-gradient(ellipse 29% 26% at 73% 55%, var(--flower-petal) 0 73%, var(--flower-shade) 97%, transparent 100%),
-    radial-gradient(ellipse 26% 28% at 44% 27%, #edaba4 0 70%, var(--flower-shade) 96%, transparent 100%);
+    radial-gradient(ellipse 8% 6% at 49% 48%, #e9c699 0 54%, transparent 88%),
+    radial-gradient(ellipse 19% 14% at 51% 49%, #876052 0 58%, #af7a70 76%, transparent 98%),
+    radial-gradient(ellipse 31% 27% at 51% 70%, #e7a993 0 61%, #ca8576 93%, transparent 100%),
+    radial-gradient(ellipse 27% 32% at 28% 50%, #e8b0a0 0 55%, var(--flower-petal) 77%, var(--flower-shade) 97%, transparent 100%),
+    radial-gradient(ellipse 30% 26% at 69% 54%, #e6a48c 0 63%, var(--flower-shade) 96%, transparent 100%),
+    radial-gradient(ellipse 34% 26% at 50% 27%, #edb8a1 0 61%, var(--flower-shade) 96%, transparent 100%);
 }
 
 .garden-flower--cup .garden-flower-head {
