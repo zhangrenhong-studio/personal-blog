@@ -20,6 +20,13 @@ npm run build
 
 The build is static and creates `dist/`. There is no backend, authentication, search, dark mode, admin panel, or persistence.
 
+## 作品区新增规范
+
+- 在 `src/data/projects.ts` 的 `projects` 列表末尾追加作品。首页将「认识小红」算作第 1 间小屋，其余作品沿列表顺序左右交错排布。
+- 配图和小屋季节配色按展示位置自动轮换。第 1–4 张依次是春日花坡、夏日荷塘、秋日芒草坡和冬日雪坡。第 5–8 张依次是春日浅溪、夏日蕨丛、秋日银杏落叶和冬日薄冰溪。从第 9 张起回到第 1 张。
+- 配图保存在 `public/images/village-seasons/`，顺序由 `src/pages/index.astro` 中的 `villageScenes` 定义。日常新增作品时只需补作品资料，配图、季节颜色和草径会自动衔接。
+
+
 ## GitHub Pages deployment
 
 The site is configured for `https://zhangrenhong-studio.github.io/personal-blog/`. The Astro source and the generated static site are both kept on `main`: source files remain editable at the repository root, while the contents of `dist/` are copied to the repository root for GitHub Pages publishing.

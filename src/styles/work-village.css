@@ -1,0 +1,302 @@
+#articles.sheep-portfolio {
+  scroll-margin-top: 116px;
+}
+
+.village-yard {
+  position: relative;
+  isolation: isolate;
+  max-width: 1080px;
+  margin: clamp(36px, 4.5vw, 62px) auto 0;
+  padding: 0 clamp(5px, 1.8vw, 24px) clamp(156px, 19vw, 244px);
+}
+
+.village-yard::before {
+  content: '';
+  position: absolute;
+  z-index: -3;
+  inset: 0 -4% 0;
+  background:
+    radial-gradient(ellipse 66% 11% at 100% 13%, #e7edcd90, transparent),
+    radial-gradient(ellipse 75% 12% at 0% 48%, #e8efdb90, transparent),
+    radial-gradient(ellipse 74% 10% at 100% 73%, #f7ead295, transparent),
+    radial-gradient(ellipse 77% 7% at 57% 99%, #e3e9d4bc, transparent);
+  pointer-events: none;
+}
+
+.village-yard::before,
+.village-stop::before {
+  mask-image:
+    linear-gradient(to right, transparent, #000 15%, #000 85%, transparent),
+    linear-gradient(to bottom, transparent, #000 7%, #000 89%, transparent);
+  mask-composite: intersect;
+}
+
+.village-grass-path {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  mask-image: linear-gradient(#000 calc(100% - 108px), transparent);
+  pointer-events: none;
+}
+
+.village-works {
+  display: grid;
+  gap: clamp(50px, 5.7vw, 78px);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.village-stop {
+  --meadow-side: 75%;
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-areas: 'house scenery';
+  align-items: center;
+  gap: clamp(14px, 3vw, 42px);
+}
+
+.village-stop:nth-child(even) {
+  --meadow-side: 25%;
+  grid-template-areas: 'scenery house';
+}
+
+.village-stop::before {
+  content: '';
+  position: absolute;
+  z-index: -2;
+  inset: -85px -4%;
+  background: radial-gradient(ellipse 68% 50% at var(--meadow-side) 57%, var(--season-glow), transparent);
+  pointer-events: none;
+}
+
+.village-stop[data-season='spring'] {
+  --season-roof: #96b878;
+  --season-wall: #e8f0d7;
+  --season-edge: #bfd29f;
+  --season-trim: #fff7dc;
+  --season-glow: #dfeac280;
+}
+
+.village-stop[data-season='summer'] {
+  --season-roof: #b19cc5;
+  --season-wall: #eee5f6;
+  --season-edge: #d0bddd;
+  --season-trim: #fff3e0;
+  --season-glow: #dce9d175;
+}
+
+.village-stop[data-season='autumn'] {
+  --season-roof: #d9b66f;
+  --season-wall: #fbefce;
+  --season-edge: #e1c88f;
+  --season-trim: #fff6de;
+  --season-glow: #f1e3bc86;
+}
+
+.village-stop[data-season='winter'] {
+  --season-roof: #8eafc4;
+  --season-wall: #e4edf4;
+  --season-edge: #bbd0de;
+  --season-trim: #f1f8f4;
+  --season-glow: #dbe8e980;
+}
+
+.village-stop .project-house {
+  --roof-fairy: var(--season-roof);
+  --trim: var(--season-trim);
+  --edge: var(--season-edge);
+  grid-area: house;
+  align-self: start;
+  width: min(100%, 444px);
+  min-width: 0;
+}
+
+.village-stop:nth-child(even) .project-house {
+  justify-self: end;
+}
+
+.village-stop .project-house .house-body {
+  background-color: var(--season-wall);
+}
+
+.village-stop .project-house:focus-visible {
+  outline: 2px solid #4e7852;
+  outline-offset: 7px;
+  border-radius: 22px;
+}
+
+.village-stop .project-house .house-door {
+  position: absolute;
+  z-index: 2;
+  right: 17px;
+  bottom: -1px;
+  width: clamp(70px, 20%, 90px);
+  height: 94px;
+  border: 4px solid #ad7a59;
+  border-bottom: 0;
+  border-radius: 43% 43% 2px 2px / 35% 35% 2px 2px;
+  background:
+    repeating-linear-gradient(90deg, transparent 0 16%, #875a392b 17% 20%),
+    linear-gradient(110deg, #f5d29b, #d6a36e);
+  box-shadow: inset 2px 2px #fff0c790, 0 0 0 2px #fff3d6a0;
+  pointer-events: none;
+}
+
+.house-door::before {
+  position: absolute;
+  inset: 11px 8px auto;
+  height: 31%;
+  border: 2px solid #ba895f;
+  border-radius: 48% 48% 3px 3px / 28% 28% 3px 3px;
+  background: linear-gradient(135deg, #fff1cd8c, #dbb38160);
+  content: '';
+}
+
+.house-door::after {
+  position: absolute;
+  top: 54%;
+  right: 6px;
+  width: 8px;
+  height: 8px;
+  border: 1px solid #9d703c;
+  border-radius: 50%;
+  background: #ffe09b;
+  box-shadow: inset 1px 1px #fff1c9;
+  content: '';
+}
+
+.village-stop .project-house .house-sheep {
+  right: 73px;
+}
+
+@media (max-width: 980px) {
+  .village-stop .project-house .house-body {
+    padding-bottom: 105px;
+  }
+
+  .village-stop .project-house .house-door {
+    right: 12px;
+    height: 81px;
+  }
+
+  .village-stop .project-house .house-sheep {
+    right: 55px;
+  }
+}
+
+.village-scenery {
+  grid-area: scenery;
+  justify-self: center;
+  width: min(100%, 465px);
+  pointer-events: none;
+}
+
+.village-scenery img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1000 / 667;
+  object-fit: contain;
+}
+
+.village-stop:nth-child(even) .village-scenery {
+  width: min(94%, 431px);
+}
+
+.village-stop:nth-child(even) .village-scenery img {
+  transform: translateY(3%);
+}
+
+.village-continuation {
+  position: relative;
+  margin: -20px auto 0;
+  color: #55715a;
+  font-size: .94rem;
+  text-align: center;
+}
+
+@media (max-width: 760px) {
+  #articles.sheep-portfolio {
+    scroll-margin-top: 104px;
+  }
+
+  .village-yard {
+    width: min(100%, 560px);
+    padding: 0 3px 146px;
+  }
+
+  .village-yard::before {
+    inset-inline: -8px;
+  }
+
+  .village-works {
+    gap: 69px;
+  }
+
+  .village-stop,
+  .village-stop:nth-child(even) {
+    display: flex;
+  }
+
+  .village-stop::before {
+    inset: -57px -9px;
+  }
+
+  .village-stop:nth-child(even) {
+    justify-content: flex-end;
+  }
+
+  .village-stop .project-house {
+    z-index: 1;
+    width: min(calc(100% - clamp(14px, 6vw, 31px)), 400px);
+  }
+
+  .village-stop .project-house:focus-visible {
+    outline-offset: 2px;
+  }
+
+  .village-scenery,
+  .village-stop:nth-child(even) .village-scenery {
+    position: absolute;
+    inset: calc(100% - 10px) 0 auto auto;
+    width: clamp(100px, 30vw, 150px);
+    opacity: .84;
+  }
+
+  .village-stop:nth-child(even) .village-scenery {
+    inset: calc(100% - 10px) auto auto 0;
+  }
+}
+
+@media (max-width: 375px) {
+  .village-stop .project-house .house-body {
+    padding-bottom: 118px;
+  }
+
+  .village-stop .house-body p {
+    max-width: min(62%, calc(100% - 111px));
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .village-stop.is-arriving .project-house,
+  .village-stop.is-arriving .village-scenery {
+    animation: village-arrive .52s cubic-bezier(.2, .75, .28, 1);
+  }
+}
+
+@keyframes village-arrive {
+  from {
+    opacity: .55;
+    transform: translateY(12px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html:has(.village-yard) {
+    scroll-behavior: auto;
+  }
+}

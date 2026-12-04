@@ -15,6 +15,7 @@ const { project, action = '打开这间小屋' } = Astro.props;
     <h3>{project.title}</h3>
     <p>{project.description}</p>
     <b>{action} <span aria-hidden="true">→</span></b>
-    <span class="house-sheep"><img src={withBase('/images/lazy-sheep/rooftop-lounge.jpg')} alt="" /></span>
+    <span class="house-door" aria-hidden="true"></span>
+    <span class="house-sheep"><img src={withBase('/images/lazy-sheep/house-key.webp')} width="320" height="320" loading="lazy" decoding="async" alt="" /></span>
   </div>
 </a>

@@ -1,23 +1,224 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import ProjectHouse from '../components/ProjectHouse.astro';
-import Scene from '../components/Scene.astro';
+import '../styles/work-village.css';
+import '../styles/home-opening.css';
 import { aboutProject, projects } from '../data/projects';
 import { withBase } from '../lib/paths';
+
+const meadowArt = withBase('/images/lazy-sheep/sunbathing-meadow.webp');
+const accentArt = `--flower-art:url(${withBase('/images/home-flower-head.webp')});--butterfly-art:url(${withBase('/images/home-butterfly.webp')})`;
+
+const gardenSeeds = [
+  { x: 7, y: 75, size: 31, height: 82, tilt: -9, color: 'gold', shape: 'cup' },
+  { x: 12, y: 66, size: 27, height: 77, tilt: -6, color: 'lilac', shape: 'spike' },
+  { x: 15, y: 79, size: 44, height: 116, tilt: -8, color: 'cream', shape: 'daisy' },
+  { x: 19, y: 69, size: 36, height: 98, tilt: 11, color: 'peach', shape: 'poppy' },
+  { x: 24, y: 76, size: 30, height: 90, tilt: -8, color: 'blue', shape: 'bell' },
+  { x: 26, y: 63, size: 26, height: 100, tilt: 6, color: 'lilac', shape: 'spike' },
+  { x: 30, y: 73, size: 41, height: 125, tilt: 9, color: 'cream', shape: 'daisy' },
+  { x: 34, y: 61, size: 35, height: 97, tilt: -8, color: 'gold', shape: 'cup' },
+  { x: 38, y: 71, size: 38, height: 104, tilt: -5, color: 'peach', shape: 'poppy' },
+  { x: 42, y: 64, size: 28, height: 114, tilt: 6, color: 'lilac', shape: 'spike' },
+  { x: 47, y: 72, size: 47, height: 137, tilt: -8, color: 'cream', shape: 'daisy' },
+  { x: 51, y: 60, size: 31, height: 100, tilt: 8, color: 'blue', shape: 'bell' },
+  { x: 55, y: 69, size: 44, height: 121, tilt: 9, color: 'gold', shape: 'cup' },
+  { x: 59, y: 62, size: 30, height: 109, tilt: -5, color: 'lilac', shape: 'spike' },
+  { x: 64, y: 72, size: 43, height: 122, tilt: 9, color: 'peach', shape: 'poppy' },
+  { x: 69, y: 64, size: 32, height: 100, tilt: 2, color: 'blue', shape: 'bell' },
+  { x: 72, y: 75, size: 41, height: 119, tilt: -11, color: 'cream', shape: 'daisy' },
+  { x: 77, y: 68, size: 28, height: 96, tilt: 10, color: 'lilac', shape: 'spike' },
+  { x: 81, y: 78, size: 40, height: 114, tilt: 9, color: 'gold', shape: 'cup' },
+  { x: 86, y: 67, size: 30, height: 86, tilt: -9, color: 'blue', shape: 'bell' },
+  { x: 89, y: 78, size: 37, height: 102, tilt: 7, color: 'peach', shape: 'poppy' },
+  { x: 94, y: 78, size: 26, height: 71, tilt: 7, color: 'cream', shape: 'daisy' },
+  { x: 9, y: 86, size: 24, height: 61, tilt: -12, color: 'cream', shape: 'daisy' },
+  { x: 16, y: 88, size: 34, height: 78, tilt: 12, color: 'peach', shape: 'poppy' },
+  { x: 22, y: 85, size: 30, height: 71, tilt: -9, color: 'gold', shape: 'cup' },
+  { x: 27, y: 91, size: 37, height: 89, tilt: 3, color: 'cream', shape: 'daisy' },
+  { x: 32, y: 84, size: 27, height: 76, tilt: -13, color: 'blue', shape: 'bell' },
+  { x: 38, y: 89, size: 33, height: 83, tilt: 10, color: 'gold', shape: 'cup' },
+  { x: 43, y: 87, size: 28, height: 78, tilt: -8, color: 'lilac', shape: 'spike' },
+  { x: 49, y: 91, size: 41, height: 95, tilt: 10, color: 'peach', shape: 'poppy' },
+  { x: 54, y: 84, size: 30, height: 72, tilt: 6, color: 'cream', shape: 'daisy' },
+  { x: 60, y: 92, size: 39, height: 90, tilt: -10, color: 'cream', shape: 'daisy' },
+  { x: 66, y: 86, size: 29, height: 72, tilt: 9, color: 'blue', shape: 'bell' },
+  { x: 71, y: 90, size: 33, height: 80, tilt: -9, color: 'gold', shape: 'cup' },
+  { x: 77, y: 89, size: 28, height: 74, tilt: 4, color: 'lilac', shape: 'spike' },
+  { x: 83, y: 91, size: 34, height: 82, tilt: 12, color: 'peach', shape: 'poppy' },
+  { x: 89, y: 87, size: 31, height: 71, tilt: -9, color: 'cream', shape: 'daisy' },
+];
+
 const homeProjects = [aboutProject, ...projects];
+const villageScenes = [
+  { season: 'spring', image: 'spring' },
+  { season: 'summer', image: 'summer' },
+  { season: 'autumn', image: 'autumn' },
+  { season: 'winter', image: 'winter' },
+  { season: 'spring', image: 'spring-brook' },
+  { season: 'summer', image: 'summer-ferns' },
+  { season: 'autumn', image: 'autumn-leaves' },
+  { season: 'winter', image: 'winter-ice' },
+] as const;
 ---
 <BaseLayout pageClass="home-page">
-  <section id="indexCard" class="pasture-home" aria-label="小红的个人空间介绍">
-    <div class="pasture-cloud cloud-a" aria-hidden="true"></div><div class="pasture-cloud cloud-b" aria-hidden="true"></div>
-    <div class="pasture-container">
-      <div class="pasture-copy"><p class="pasture-kicker">一片慢慢长大的灵感草地</p><h1>小红的<br /><em>个人空间</em></h1><p class="pasture-lead">喜欢探索新鲜事物，也喜欢去不同的城市走走。</p><div class="pasture-actions"><a class="pasture-btn primary" href="#articles"><span class="pasture-btn-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 20V10m0 4c-4.2 0-6.8-2.2-7.4-6.5 4.3-.4 6.9 1.7 7.4 6.5Zm0-3c4.2 0 6.8-2.2 7.4-6.5-4.3-.4-6.9 1.7-7.4 6.5Z" /></svg></span>去草地里逛逛</a><a class="pasture-btn quiet" href={withBase('/about/')}><span class="pasture-btn-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M9 10h.01M15 10h.01M8.8 14.2c1.8 2.1 4.6 2.1 6.4 0" /></svg></span>认识小红</a></div><div class="pasture-note"><span>☁</span> 不着急，灵感会慢慢长出来。</div></div>
-      <div class="pasture-portrait-wrap"><div class="pasture-sun" aria-hidden="true"></div><div class="pasture-daisy daisy-one" aria-hidden="true">✿</div><div class="pasture-daisy daisy-two" aria-hidden="true">✿</div><div class="pasture-avatar-ring"><img src={withBase('/images/avatar.jpg')} alt="小红的头像" /></div><figure class="pasture-energy-card"><img src={withBase('/images/lazy-sheep/hello.jpg')} alt="挥手的懒羊羊" /><figcaption><span>今日元气</span><strong>今天也要元气一点点</strong></figcaption></figure></div>
-    </div><div class="pasture-hill hill-back" aria-hidden="true"></div><div class="pasture-hill hill-front" aria-hidden="true"></div>
-  </section>
-  <div class="home-lower-flower-field" aria-hidden="true">
-    <span class="flower-spark flower-pink">✿</span><span class="flower-spark flower-yellow">✿</span><span class="flower-spark flower-lilac">✿</span><span class="flower-spark flower-blue">✿</span><span class="flower-spark flower-peach">✿</span><span class="flower-spark flower-mint">✿</span><span class="flower-spark flower-pink">✿</span><span class="flower-spark flower-yellow">✿</span>
+  <div class="home-opening">
+    <section id="indexCard" class="home-welcome" aria-labelledby="welcome-title">
+      <div class="home-welcome-inner">
+        <div class="home-welcome-copy">
+          <p class="home-welcome-note">一片慢慢长大的灵感草地</p>
+          <h1 id="welcome-title">在自己的旷野里，<span>自由生长。</span></h1>
+          <div class="home-welcome-lead">
+            <p>保持好奇，尽情探索，创造一些自己喜欢的东西。</p>
+            <p lang="en"><em>Stay curious. Grow freely.</em></p>
+          </div>
+          <div class="home-welcome-actions">
+            <a class="home-welcome-link home-welcome-link--primary" href="#articles">
+              去作品小屋 <span aria-hidden="true">↓</span>
+            </a>
+            <a class="home-welcome-link home-welcome-link--quiet" href={withBase('/about/')}>
+              认识小红 <span aria-hidden="true">→</span>
+            </a>
+          </div>
+        </div>
+        <div class="home-welcome-art">
+          <span class="home-welcome-sun" aria-hidden="true"></span>
+          <div class="home-welcome-portrait">
+            <img src={withBase('/images/avatar.jpg')} width="1280" height="1280" alt="小红的头像" fetchpriority="high" />
+          </div>
+          <div class="home-welcome-sticker">
+            <img src={withBase('/images/lazy-sheep/hello.jpg')} width="1080" height="1080" alt="挥手的懒羊羊" />
+          </div>
+          <img class="home-welcome-flowers" src={withBase('/images/village-seasons/spring.webp')} width="1000" height="667" alt="" />
+        </div>
+      </div>
+      <span class="home-welcome-hill home-welcome-hill--back" aria-hidden="true"></span>
+      <span class="home-welcome-hill home-welcome-hill--front" aria-hidden="true"></span>
+    </section>
+
+    <section class="home-garden" aria-labelledby="garden-title" data-home-garden>
+      <div class="home-garden-inner">
+        <div class="home-garden-bed" data-garden-bed>
+          <div class="home-garden-flowers" data-garden-flowers aria-hidden="true">
+            {gardenSeeds.map((seed, index) => (
+              <span
+                class={`garden-flower garden-flower--${seed.color} garden-flower--${seed.shape}`}
+                data-garden-seed
+                style={`--flower-x:${seed.x}%;--flower-y:${seed.y}%;--flower-size:${seed.size}px;--flower-height:${seed.height}px;--flower-tilt:${seed.tilt}deg;--bloom-delay:${index * 39}ms`}
+              >
+                <span class="garden-flower-stem"></span>
+                <span class="garden-flower-head"></span>
+              </span>
+            ))}
+          </div>
+          <button class="home-garden-button" type="button" aria-label="在草地上种一朵花" aria-describedby="garden-instruction" data-garden-button hidden></button>
+        </div>
+        <div class="home-garden-copy">
+          <h2 id="garden-title">一小片会开花的草地</h2>
+          <p id="garden-instruction" data-garden-instruction hidden>点一下花丛里的空地，就能在那里再种一朵花。</p>
+        </div>
+        <span class="home-garden-status" data-garden-status role="status"></span>
+        <template data-flower-template>
+          <span class="garden-flower garden-flower--planted">
+            <span class="garden-flower-stem"></span>
+            <span class="garden-flower-head"></span>
+          </span>
+        </template>
+      </div>
+    </section>
+    <script src="../scripts/home-garden.ts"></script>
   </div>
-  <section class="pasture-intro container"><div class="pasture-section-heading"><span class="pasture-label">小红的草地告示牌</span><h2><span class="heading-accent">这里</span>都有什么？</h2><p>不只是作品集，也收着我一路试出来的小发现。</p></div><div class="pasture-traits"><div class="pasture-trait"><span>💡</span><div><b>小产品</b><p>用 AI 做的各种有意思的项目</p></div></div><div class="pasture-trait"><span>✍️</span><div><b>文章与思考</b><p>想到什么，就留下一点什么</p></div></div><div class="pasture-trait"><span>🎬</span><div><b>视频记录</b><p>把过程、踩坑和收获慢慢讲出来</p></div></div><div class="pasture-trait"><span>🌱</span><div><b>折腾日常</b><p>不是会了才做，是做了才会</p></div></div></div></section>
-  <section class="lazy-scenes container"><div class="pasture-section-heading"><span class="pasture-label">小红的创作节奏</span><h2><span class="heading-accent">慢一点，</span>也在认真发光</h2><p>有灵感的时候全力以赴，累了就去晒晒太阳。</p></div><div class="lazy-scene-grid"><Scene class="lazy-effort" image="/images/lazy-sheep/effort.jpg" alt="努力举杠铃的懒羊羊" eyebrow="灵感来啦" title="把想法练成作品">不用等准备好，边做边学，也能一点点变厉害。</Scene><Scene class="lazy-rest" image="/images/lazy-sheep/rest.jpg" alt="躲在被窝里的懒羊羊" eyebrow="休息一下" title="慢慢来也没关系">保留好奇心，也留一点松弛给自己。</Scene><Scene class="lazy-smile" image="/images/lazy-sheep/smile.jpg" alt="开心比耶的懒羊羊" eyebrow="完成啦" title="给自己一个大大的耶">每一个小项目，都是值得庆祝的小成就。</Scene></div></section>
-  <section id="articles" class="sheep-portfolio container"><div class="pasture-section-heading"><span class="pasture-label">小红的作品小屋</span><h2><span class="heading-accent">每一个想法，</span>都有一间小屋</h2><p>这些想法大多来自日常生活和工作中遇见的真实问题，推开门，就能看看它们后来长成了什么。</p></div><div class="house-village">{homeProjects.map((project) => <ProjectHouse project={project} action={project === aboutProject ? '推门认识我' : project.title === '风里有约' ? '走进这间小屋' : '推门去看看'} />)}</div><div class="portfolio-more portfolio-more-note"><span>这里就是完整的作品空间。</span><b>新的想法，也会继续长成新的小屋。</b></div></section>
+  <div
+    class="home-background-details"
+    style={accentArt}
+    aria-hidden="true"
+  >
+    <span class="home-background-flower" style="--detail-x:5%;--detail-y:3.3%;--detail-size:18px;--detail-tilt:-14deg;--detail-hue:0deg"></span>
+    <span class="home-background-butterfly" style="--detail-x:94%;--detail-y:4.7%;--detail-size:20px;--detail-tilt:17deg;--detail-hue:-53deg"></span>
+    <span class="home-background-flower" style="--detail-x:4%;--detail-y:12.6%;--detail-size:17px;--detail-tilt:-12deg;--detail-hue:-22deg"></span>
+    <span class="home-background-flower" style="--detail-x:95%;--detail-y:17.9%;--detail-size:17px;--detail-tilt:18deg;--detail-hue:173deg"></span>
+    <span class="home-background-flower" style="--detail-x:5%;--detail-y:22.6%;--detail-size:16px;--detail-tilt:17deg;--detail-hue:-22deg"></span>
+    <span class="home-background-butterfly" style="--detail-x:6%;--detail-y:34.1%;--detail-size:20px;--detail-tilt:-16deg;--detail-hue:-53deg"></span>
+    <span class="home-background-flower" style="--detail-x:94%;--detail-y:40.7%;--detail-size:18px;--detail-tilt:9deg;--detail-hue:173deg"></span>
+    <span class="home-background-flower" style="--detail-x:4%;--detail-y:45.9%;--detail-size:17px;--detail-tilt:-12deg;--detail-hue:-22deg"></span>
+    <span class="home-background-butterfly" style="--detail-x:95%;--detail-y:49.1%;--detail-size:22px;--detail-tilt:18deg;--detail-hue:19deg"></span>
+    <span class="home-background-flower" style="--detail-x:5%;--detail-y:54.3%;--detail-size:17px;--detail-tilt:8deg;--detail-hue:19deg"></span>
+    <span class="home-background-flower" style="--detail-x:96%;--detail-y:60.7%;--detail-size:17px;--detail-tilt:-13deg;--detail-hue:-53deg"></span>
+    <span class="home-background-butterfly" style="--detail-x:6%;--detail-y:66.2%;--detail-size:24px;--detail-tilt:-20deg;--detail-hue:173deg"></span>
+    <span class="home-background-flower" style="--detail-x:95%;--detail-y:69.1%;--detail-size:19px;--detail-tilt:14deg;--detail-hue:0deg"></span>
+    <span class="home-background-flower" style="--detail-x:5%;--detail-y:75%;--detail-size:16px;--detail-tilt:18deg;--detail-hue:-22deg"></span>
+    <span class="home-background-butterfly" style="--detail-x:94%;--detail-y:80.7%;--detail-size:22px;--detail-tilt:12deg;--detail-hue:-53deg"></span>
+    <span class="home-background-flower" style="--detail-x:6%;--detail-y:85.2%;--detail-size:17px;--detail-tilt:-11deg;--detail-hue:19deg"></span>
+    <span class="home-background-flower" style="--detail-x:95%;--detail-y:89.4%;--detail-size:17px;--detail-tilt:10deg;--detail-hue:173deg"></span>
+    <span class="home-background-butterfly" style="--detail-x:7%;--detail-y:94.1%;--detail-size:22px;--detail-tilt:-18deg;--detail-hue:0deg"></span>
+  </div>
+  <figure class="home-sunbathing" data-sunbathing style={`${accentArt};--meadow-art:url(${meadowArt})`}>
+    <span class="home-background-butterfly home-sunbathing-detail" style="--detail-x:29%;--detail-y:-8%;--detail-size:23px;--detail-tilt:-24deg;--detail-hue:19deg" aria-hidden="true"></span>
+    <span class="home-background-flower home-sunbathing-detail" style="--detail-x:62%;--detail-y:calc(100% + 28px);--detail-size:20px;--detail-tilt:-8deg;--detail-hue:19deg" aria-hidden="true"></span>
+    <img
+      class="home-sunbathing-meadow"
+      src={meadowArt}
+      width="1200"
+      height="400"
+      loading="lazy"
+      decoding="async"
+      alt=""
+    />
+    <span class="home-sun" aria-hidden="true"></span>
+    <span class="home-meadow-light" aria-hidden="true"></span>
+    <div class="home-sunbathing-character">
+      <img
+        class="home-sunbathing-sheep"
+        src={withBase('/images/lazy-sheep/sunbathing-grass.webp')}
+        width="900"
+        height="600"
+        loading="lazy"
+        decoding="async"
+        alt="戴着向日葵墨镜的懒羊羊躺在草地上晒太阳"
+      />
+      <span class="home-sunbathing-glint" aria-hidden="true"></span>
+    </div>
+    {['left', 'right'].map(side => (
+      <div class={`home-sunbathing-grass home-sunbathing-grass--${side}`} aria-hidden="true">
+        <i></i><i></i><i></i><i></i><i></i><i></i>
+      </div>
+    ))}
+    <span class="home-background-butterfly home-sunbathing-visitor" aria-hidden="true"></span>
+  </figure>
+  <script src="../scripts/home-sunbathing.ts"></script>
+  <section id="articles" class="sheep-portfolio container" aria-labelledby="works-title">
+    <div class="pasture-section-heading">
+      <span class="pasture-label">小红的作品小屋</span>
+      <h2 id="works-title"><span class="heading-accent">每一个想法，</span>都有一间小屋</h2>
+      <p>这些想法大多来自日常生活和工作中遇见的真实问题，推开门，就能看看它们后来长成了什么。</p>
+    </div>
+    <div class="village-yard" data-village-yard>
+      <canvas class="village-grass-path" aria-hidden="true"></canvas>
+      <ol class="village-works" role="list">
+        {homeProjects.map((project, index) => {
+          const scene = villageScenes[index % villageScenes.length];
+          return (
+            <li class="village-stop" data-season={scene.season} data-village-stop>
+              <ProjectHouse
+                project={project}
+                action={project === aboutProject ? '推门认识我' : '推门去看看'}
+              />
+              <div class="village-scenery" aria-hidden="true">
+                <img
+                  src={withBase(`/images/village-seasons/${scene.image}.webp`)}
+                  width="1000"
+                  height="667"
+                  loading="lazy"
+                  decoding="async"
+                  alt=""
+                />
+              </div>
+            </li>
+          );
+        })}
+      </ol>
+    </div>
+    <p class="village-continuation">新的想法，也会继续长成新的小屋。</p>
+  </section>
+  <script src="../scripts/work-village.ts"></script>
 </BaseLayout>

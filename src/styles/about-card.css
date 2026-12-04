@@ -1,24 +1,24 @@
+@font-face {
+  font-family: 'Xiaohong Signature';
+  src: url('/fonts/xiaohong-signature.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  unicode-range: U+5C0F, U+7EA2;
+}
+
 .about-letter-page {
   --letter-bg: #dfeccb;
   --letter-paper: #fffdf4;
-  --letter-ink: #315d37;
+  --letter-ink: #334b39;
+  --letter-heading: #244b37;
   --letter-muted: #6f806d;
   --letter-blue: #6fa9c8;
-  --letter-red: #df745f;
+  --letter-red: #b4513e;
   --letter-yellow: #f4dc83;
   --letter-line: rgba(66, 104, 69, .18);
   background: var(--letter-bg);
   color: var(--letter-ink);
-}
-
-.about-letter-page .navbar-fixed,
-.about-letter-page #headNav {
-  background: #dfeccb;
-}
-
-.about-letter-page .navbar-fixed {
-  border-bottom: 1px solid rgba(61, 99, 64, .15);
-  box-shadow: none;
 }
 
 .about-letter-page main {
@@ -54,22 +54,6 @@
   border-radius: 4px;
   background: #f7f5e8;
   transform: rotate(.35deg);
-}
-
-.letter-topline {
-  display: flex;
-  justify-content: space-between;
-  gap: 24px;
-  padding-bottom: 15px;
-  border-bottom: 1px solid var(--letter-line);
-}
-
-.letter-topline p {
-  margin: 0;
-  color: var(--letter-muted);
-  font-size: .7rem;
-  font-weight: 800;
-  letter-spacing: .12em;
 }
 
 .letter-opening {
@@ -118,8 +102,7 @@
   object-fit: contain;
 }
 
-.letter-portrait figcaption,
-.letter-sheep figcaption {
+.letter-portrait figcaption {
   margin-top: 10px;
   color: var(--letter-muted);
   font-size: .68rem;
@@ -141,52 +124,34 @@
   position: relative;
   width: min(650px, 100%);
   margin: 0 auto;
-  padding-top: 62px;
+  padding-top: 10px;
+  font-family: SimSun, 'Songti SC', 'Noto Serif CJK SC', 'Source Han Serif SC', serif;
+  font-size: clamp(1.1875rem, 1.1rem + .25vw, 1.25rem);
+  font-weight: 400;
+  line-height: 1.9;
+  letter-spacing: .015em;
 }
 
 .letter-intro {
   display: grid;
   grid-template-columns: minmax(0, 1fr) 148px;
-  gap: 42px;
-  align-items: start;
+  gap: 34px;
+  align-items: center;
   margin-bottom: 36px;
 }
 
 .letter-intro h1 {
-  margin: 0 0 19px;
-  color: var(--letter-ink);
-  font-size: 1.28rem;
-  font-weight: 820;
-  letter-spacing: -.02em;
-  line-height: 1.6;
+  margin: 0 0 .45em;
+  font: inherit;
 }
 
-.letter-intro p {
-  margin: 0 0 24px;
-  color: var(--letter-ink);
-  font-size: 1.02rem;
-  font-weight: 560;
-  letter-spacing: .015em;
-  line-height: 2;
-}
-
-.letter-intro .letter-portrait {
-  width: 148px;
-  margin-top: 5px;
+.letter-intro p,
+.letter-signoff > p {
+  margin: 0;
 }
 
 .letter-content > p {
-  margin: 0 0 31px;
-  color: var(--letter-ink);
-  font-size: 1.07rem;
-  font-weight: 560;
-  letter-spacing: .015em;
-  line-height: 2.08;
-}
-
-.letter-content > p:first-child {
-  font-size: 1.2rem;
-  font-weight: 750;
+  margin: 0 0 1.2em;
 }
 
 .letter-content mark {
@@ -255,82 +220,41 @@
   line-height: 1.75;
 }
 
-.letter-life {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 174px;
-  gap: 39px;
-  align-items: center;
-  margin: 52px -34px 46px;
-  padding: 31px 34px;
-  border: 1px dashed rgba(72, 111, 74, .27);
-  border-radius: 3px;
-  background: #f5f7e9;
-}
-
-.letter-life-label {
-  margin: 0 0 10px !important;
-  color: var(--letter-red) !important;
-  font-size: .72rem !important;
-  font-weight: 900 !important;
-  letter-spacing: .15em !important;
-  line-height: 1.4 !important;
-}
-
-.letter-life-copy > p:last-child {
-  margin: 0;
-  color: var(--letter-ink);
-  font-size: .94rem;
-  font-weight: 560;
-  line-height: 1.95;
-}
-
-.letter-sheep {
-  margin: 0;
-  padding: 8px 8px 12px;
-  background: #fff;
-  box-shadow: 0 9px 22px rgba(55, 78, 47, .12);
-  transform: rotate(-3.5deg);
-}
-
-.letter-sheep img {
-  display: block;
-  width: 100%;
-  aspect-ratio: 1;
-  object-fit: contain;
+.letter-section-title {
+  margin: 1.55em 0 .4em;
+  color: var(--letter-red);
+  font-family: var(--font);
+  font-size: 1.05em;
+  font-weight: 650;
+  line-height: 1.45;
 }
 
 .letter-signoff {
   margin-top: 49px;
 }
 
-.letter-signoff > p {
-  margin: 0;
-  color: var(--letter-ink);
-  font-size: 1.03rem;
-  line-height: 1.9;
-}
-
 .letter-signature {
   display: flex;
-  flex-direction: column;
-  align-items: flex-end;
+  justify-content: flex-end;
+  align-items: baseline;
+  gap: .55rem;
   margin-top: 28px;
   padding-right: 16px;
+  color: var(--letter-heading);
 }
 
-.letter-signature span {
-  color: var(--letter-red);
-  font-family: 'Kaiti SC', 'STKaiti', 'KaiTi', serif;
-  font-size: 2.4rem;
-  font-weight: 700;
-  transform: rotate(-5deg);
+.letter-signature-name {
+  font-family: 'Xiaohong Signature', 'STXingkai', 'STKaiti', 'KaiTi', serif;
+  font-size: clamp(2.7rem, 6vw, 3.4rem);
+  font-weight: 400;
+  line-height: 1.1;
+  transform: rotate(-6deg);
 }
 
-.letter-signature small {
-  margin-top: 4px;
-  color: var(--letter-muted);
-  font-size: .67rem;
-  letter-spacing: .12em;
+.letter-signature-heart {
+  font-family: var(--font);
+  font-size: 1.25rem;
+  line-height: 1;
 }
 
 .letter-postscript {
@@ -442,16 +366,6 @@
     inset: 6px -5px -6px 5px;
   }
 
-  .letter-topline {
-    gap: 12px;
-    padding-left: 10px;
-  }
-
-  .letter-topline p {
-    font-size: .57rem;
-    letter-spacing: .08em;
-  }
-
   .letter-opening {
     grid-template-columns: minmax(0, 1fr) 76px;
     gap: 10px;
@@ -488,39 +402,13 @@
   .letter-content {
     width: auto;
     padding-left: 10px;
-    padding-top: 44px;
+    padding-top: 6px;
   }
 
   .letter-intro {
     grid-template-columns: minmax(0, 1fr) 82px;
     gap: 13px;
     margin-bottom: 27px;
-  }
-
-  .letter-intro h1 {
-    margin-bottom: 12px;
-    font-size: 1.08rem;
-    line-height: 1.65;
-  }
-
-  .letter-intro p {
-    margin-bottom: 18px;
-    font-size: .93rem;
-    line-height: 1.9;
-  }
-
-  .letter-intro .letter-portrait {
-    width: 82px;
-  }
-
-  .letter-content > p {
-    margin-bottom: 26px;
-    font-size: .96rem;
-    line-height: 1.95;
-  }
-
-  .letter-content > p:first-child {
-    font-size: 1.08rem;
   }
 
   .letter-content blockquote {
@@ -556,45 +444,12 @@
     font-size: .68rem;
   }
 
-  .letter-life {
-    grid-template-columns: minmax(0, 1fr) 108px;
-    gap: 19px;
-    margin: 42px -7px 40px -14px;
-    padding: 23px 17px 23px 20px;
-  }
-
-  .letter-life-copy > p:last-child {
-    font-size: .84rem;
-    line-height: 1.82;
-  }
-
-  .letter-life-label {
-    font-size: .61rem !important;
-  }
-
-  .letter-sheep {
-    padding: 5px 5px 8px;
-  }
-
-  .letter-sheep figcaption {
-    margin-top: 6px;
-    font-size: .52rem;
-  }
-
   .letter-signoff {
     margin-top: 41px;
   }
 
-  .letter-signoff > p {
-    font-size: .94rem;
-  }
-
   .letter-signature {
     padding-right: 8px;
-  }
-
-  .letter-signature span {
-    font-size: 2.05rem;
   }
 
   .letter-postscript {
@@ -623,15 +478,6 @@
   .letter-opening h1 {
     font-size: 1.75rem;
   }
-
-  .letter-life {
-    grid-template-columns: 1fr;
-  }
-
-  .letter-sheep {
-    width: 126px;
-    justify-self: end;
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -639,8 +485,7 @@
   .letter-portrait,
   .letter-content blockquote,
   .letter-margin-note,
-  .letter-sheep,
-  .letter-signature span {
+  .letter-signature-name {
     transform: none;
   }
 }
