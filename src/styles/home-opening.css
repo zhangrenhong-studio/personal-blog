@@ -1,4 +1,5 @@
-.home-opening {
+.home-opening,
+.home-garden {
   --entry-green: #294e35;
   --entry-text: #48624c;
   --entry-orange: #bc663e;
@@ -24,8 +25,7 @@
   content: '';
 }
 
-.home-welcome-inner,
-.home-garden-inner {
+.home-welcome-inner {
   position: relative;
   width: var(--site-content-width);
   margin-inline: auto;
@@ -233,7 +233,8 @@
   position: relative;
   z-index: 2;
   isolation: isolate;
-  padding: clamp(30px, 4.7vw, 62px) 0 clamp(22px, 3.9vw, 55px);
+  --meadow-width: min(calc(100% - 40px), 760px);
+  padding: clamp(83px, 7.8vw, 115px) 0 clamp(15px, 2vw, 28px);
   background:
     radial-gradient(ellipse 69% 59% at 73% 30%, #f7edcf8c, transparent),
     linear-gradient(#e3ebca 0, #f1f4e0 92px, var(--cream) 100%);
@@ -242,105 +243,90 @@
 .home-garden::after {
   position: absolute;
   z-index: -1;
-  inset: auto 0 0;
-  height: clamp(45px, 8vw, 104px);
-  background: linear-gradient(transparent, var(--cream));
+  inset: auto 0 -48px;
+  height: clamp(88px, 13.3vw, 174px);
+  background: radial-gradient(ellipse 56% 56% at 48% 37%, #dce9c078, transparent 98%);
   pointer-events: none;
   content: '';
 }
 
-.home-garden-inner {
-  display: grid;
-  justify-items: center;
-  gap: clamp(6px, 1.1vw, 16px);
+.home-page #articles.sheep-portfolio {
+  margin-top: clamp(42px, 4.8vw, 68px);
 }
 
-.home-garden-copy {
-  text-align: center;
-}
-
-.home-garden h2 {
-  margin: 0 0 4px;
-  color: var(--entry-green);
-  font-size: clamp(19px, 1.84vw, 25px);
-  font-weight: 760;
-  line-height: 1.4;
-}
-
-.home-garden-copy p {
+.home-garden-hint {
+  position: absolute;
+  z-index: 6;
+  top: 14%;
+  right: 9%;
+  isolation: isolate;
   margin: 0;
-  color: var(--entry-text);
-  font-size: clamp(13px, 1.27vw, 16px);
-  line-height: 1.75;
+  padding: 10px 18px;
+  border-radius: 44% 39% 38% 42% / 52% 51% 47% 45%;
+  background: #fffcf2;
+  box-shadow: 0 4px 15px #8b9b6021;
+  color: var(--entry-green);
+  font-size: clamp(13px, 1.16vw, 16px);
+  line-height: 1.65;
+}
+
+.home-garden-hint::before,
+.home-garden-hint::after {
+  position: absolute;
+  z-index: -1;
+  border-radius: 50%;
+  background: inherit;
+  content: '';
+}
+
+.home-garden-hint::before {
+  top: -23%;
+  left: 17%;
+  width: 43%;
+  height: 58%;
+}
+
+.home-garden-hint::after {
+  top: -12%;
+  right: 13%;
+  width: 35%;
+  height: 49%;
+}
+
+@media (max-width: 760px) {
+  .home-garden-hint {
+    top: 12%;
+    right: 2%;
+    padding: 8px 14px;
+  }
 }
 
 .home-garden-bed {
-  position: relative;
+  --garden-scale: .87;
+  position: absolute;
+  z-index: 3;
+  inset: auto 0 1%;
+  width: 100%;
+  height: var(--meadow-height, auto);
+  aspect-ratio: 30 / 11;
   isolation: isolate;
-  width: min(100%, 870px);
-  min-height: clamp(235px, 25vw, 306px);
-  border-radius: 26%;
+  border-radius: 28% 30% 23% 25%;
 }
 
-.home-garden-bed::before,
-.home-garden-bed::after {
-  inset: 44% 2% 0;
-  background:
-    radial-gradient(ellipse 16% 35% at 13% 76%, #aac18f64, transparent),
-    radial-gradient(ellipse 14% 31% at 34% 76%, #b7c79973, transparent),
-    radial-gradient(ellipse 13% 24% at 49% 82%, #b8ca9875, transparent),
-    radial-gradient(ellipse 16% 27% at 64% 74%, #a2bb8760, transparent),
-    radial-gradient(ellipse 17% 34% at 83% 80%, #afc59178, transparent);
-}
+@media (max-width: 760px) {
+  .home-garden-bed {
+    --garden-scale: .58;
+  }
 
-.home-garden-grass {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-}
-
-.home-garden-grass span {
-  position: absolute;
-  top: var(--grass-y);
-  left: var(--grass-x);
-  width: calc(29px * var(--garden-scale, 1));
-  height: calc(18px * var(--garden-scale, 1));
-  opacity: .66;
-  transform: translate(-50%, -100%) rotate(var(--grass-angle));
-  transform-origin: 50% 100%;
-}
-
-.home-garden-grass span:nth-child(even) {
-  scale: .78 1.22;
-  opacity: .55;
-}
-
-.home-garden-grass span::before,
-.home-garden-grass span::after {
-  position: absolute;
-  bottom: 0;
-  width: 24%;
-  height: 90%;
-  border-radius: 90% 0 66% 14%;
-  background: linear-gradient(160deg, #9fba78, #748d59);
-  transform-origin: 50% 100%;
-  content: '';
-}
-
-.home-garden-grass span::before {
-  left: 38%;
-  transform: rotate(-36deg) skewY(4deg);
-}
-
-.home-garden-grass span::after {
-  right: 37%;
-  height: 71%;
-  transform: rotate(29deg);
+  .home-garden-flowers > [data-garden-seed]:nth-child(3n + 2) {
+    display: none;
+  }
 }
 
 .home-garden-flowers {
   position: absolute;
   inset: 0;
+  filter: saturate(calc(1 - var(--meadow-dusk, 0) * .26)) brightness(calc(1 - var(--meadow-dusk, 0) * .28));
   pointer-events: none;
 }
 
@@ -570,17 +556,19 @@
   color: #365a3d;
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
+  clip-path: polygon(1% 48%, 9% 36%, 24% 24%, 34% 23%, 48% 34%, 64% 26%, 77% 23%, 92% 34%, 99% 48%, 99% 75%, 93% 87%, 74% 91%, 26% 91%, 7% 87%, 1% 75%);
 }
 
 .home-garden-button[hidden] {
   display: none;
 }
 
-.home-garden-button:focus-visible {
+.home-garden-bed:has(.home-garden-button:focus-visible) {
   outline: 2px solid #658051;
   outline-offset: 3px;
 }
 
+.home-garden-title,
 .home-garden-status {
   position: absolute;
   width: 1px;
@@ -656,31 +644,25 @@
   .home-welcome-hill--front {
     width: 113%;
   }
-
-  .home-garden-inner {
-    gap: 9px;
-  }
-
-  .home-garden-bed {
-    --garden-scale: .73;
-    min-height: 212px;
-  }
 }
 
 .home-sunbathing {
   --sun-x: 50%;
-  --sun-y: 10%;
+  --sun-y: -2%;
   position: relative;
   z-index: 1;
   isolation: isolate;
-  width: min(calc(100% - 40px), 760px);
-  height: clamp(245px, 31vw, 350px);
-  margin: clamp(46px, 5.4vw, 78px) auto clamp(102px, 9vw, 148px);
+  width: var(--meadow-width);
+  height: clamp(274px, 31vw, 350px);
+  margin: 0 auto;
 }
 
 @media (min-width: 980px) {
+  .home-garden {
+    --meadow-width: min(calc(100% - 108px), 1080px);
+  }
+
   .home-sunbathing {
-    width: min(calc(100% - 108px), 1080px);
     height: clamp(350px, 30vw, 420px);
   }
 }
@@ -711,7 +693,7 @@
   left: 50%;
   width: 110%;
   max-width: none;
-  height: auto;
+  height: var(--meadow-height, auto);
   opacity: .91;
   transform: translateX(-50%);
 }
@@ -755,6 +737,7 @@
 .home-sunbathing-character {
   position: absolute;
   z-index: 3;
+  pointer-events: none;
   bottom: 8%;
   left: 50%;
   width: clamp(176px, 60%, 358px);
@@ -768,9 +751,8 @@
 }
 
 @media (max-width: 760px) {
-  .home-sunbathing-meadow,
-  .home-meadow-light {
-    height: clamp(164px, 50vw, 218px);
+  .home-sunbathing {
+    --meadow-height: clamp(164px, 50vw, 218px);
   }
 
   .home-sunbathing-character {

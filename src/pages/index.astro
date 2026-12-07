@@ -10,43 +10,71 @@ const meadowArt = withBase('/images/lazy-sheep/sunbathing-meadow.webp');
 const accentArt = `--flower-art:url(${withBase('/images/home-flower-head.webp')});--butterfly-art:url(${withBase('/images/home-butterfly.webp')})`;
 
 const gardenSeeds = [
-  { x: 8, y: 76, size: 25, height: 70, tilt: -5, bend: 0.4, color: 'gold', shape: 'cup' },
-  { x: 11, y: 67, size: 28, height: 100, tilt: -4, bend: 0.54, color: 'lilac', shape: 'spike' },
-  { x: 15, y: 72, size: 41, height: 127, tilt: 6, bend: 0.38, color: 'cream', shape: 'daisy' },
-  { x: 18, y: 77, size: 32, height: 98, tilt: -1, bend: 0.64, color: 'peach', shape: 'poppy' },
-  { x: 21, y: 68, size: 26, height: 83, tilt: 5, bend: 0.51, color: 'blue', shape: 'bell' },
-  { x: 29, y: 74, size: 32, height: 113, tilt: -5, bend: 0.62, color: 'gold', shape: 'cup' },
-  { x: 32, y: 70, size: 28, height: 115, tilt: 0, bend: 0.33, color: 'lilac', shape: 'spike' },
-  { x: 35, y: 79, size: 38, height: 101, tilt: 5, bend: 0.52, color: 'cream', shape: 'daisy' },
-  { x: 38, y: 65, size: 30, height: 95, tilt: -6, bend: 0.58, color: 'blue', shape: 'bell' },
-  { x: 45, y: 75, size: 44, height: 143, tilt: -3, bend: 0.45, color: 'peach', shape: 'poppy' },
-  { x: 48, y: 69, size: 25, height: 111, tilt: 4, bend: 0.56, color: 'lilac', shape: 'spike' },
-  { x: 51, y: 76, size: 38, height: 119, tilt: -4, bend: 0.38, color: 'cream', shape: 'daisy' },
-  { x: 54, y: 80, size: 26, height: 79, tilt: 1, bend: 0.54, color: 'gold', shape: 'cup' },
-  { x: 61, y: 71, size: 34, height: 103, tilt: 4, bend: 0.46, color: 'blue', shape: 'bell' },
-  { x: 64, y: 77, size: 39, height: 131, tilt: -4, bend: 0.59, color: 'cream', shape: 'daisy' },
-  { x: 67, y: 70, size: 31, height: 106, tilt: 6, bend: 0.45, color: 'lilac', shape: 'spike' },
-  { x: 71, y: 78, size: 36, height: 100, tilt: -2, bend: 0.62, color: 'peach', shape: 'poppy' },
-  { x: 77, y: 67, size: 28, height: 95, tilt: 3, bend: 0.43, color: 'blue', shape: 'bell' },
-  { x: 80, y: 74, size: 39, height: 118, tilt: -3, bend: 0.54, color: 'gold', shape: 'cup' },
-  { x: 84, y: 70, size: 30, height: 102, tilt: 5, bend: 0.39, color: 'lilac', shape: 'spike' },
-  { x: 88, y: 78, size: 33, height: 99, tilt: -3, bend: 0.56, color: 'peach', shape: 'poppy' },
-  { x: 93, y: 76, size: 26, height: 69, tilt: 2, bend: 0.4, color: 'cream', shape: 'daisy' },
-  { x: 9, y: 86, size: 25, height: 50, tilt: 5, bend: 0.59, color: 'cream', shape: 'daisy' },
-  { x: 14, y: 91, size: 30, height: 67, tilt: -6, bend: 0.42, color: 'peach', shape: 'poppy' },
-  { x: 20, y: 85, size: 24, height: 58, tilt: 2, bend: 0.36, color: 'gold', shape: 'cup' },
-  { x: 28, y: 88, size: 32, height: 71, tilt: 2, bend: 0.58, color: 'cream', shape: 'daisy' },
-  { x: 34, y: 94, size: 25, height: 53, tilt: -2, bend: 0.48, color: 'blue', shape: 'bell' },
-  { x: 38, y: 87, size: 31, height: 65, tilt: -4, bend: 0.59, color: 'gold', shape: 'cup' },
-  { x: 44, y: 88, size: 28, height: 81, tilt: 4, bend: 0.41, color: 'lilac', shape: 'spike' },
-  { x: 49, y: 92, size: 36, height: 82, tilt: 3, bend: 0.54, color: 'peach', shape: 'poppy' },
-  { x: 53, y: 86, size: 25, height: 56, tilt: -2, bend: 0.42, color: 'cream', shape: 'daisy' },
-  { x: 62, y: 91, size: 34, height: 78, tilt: 2, bend: 0.51, color: 'gold', shape: 'cup' },
-  { x: 66, y: 87, size: 25, height: 65, tilt: -3, bend: 0.43, color: 'blue', shape: 'bell' },
-  { x: 72, y: 93, size: 27, height: 62, tilt: 2, bend: 0.57, color: 'lilac', shape: 'spike' },
-  { x: 79, y: 88, size: 33, height: 75, tilt: 1, bend: 0.45, color: 'peach', shape: 'poppy' },
-  { x: 83, y: 94, size: 29, height: 59, tilt: -4, bend: 0.63, color: 'cream', shape: 'daisy' },
-  { x: 91, y: 88, size: 25, height: 56, tilt: -2, bend: 0.5, color: 'gold', shape: 'cup' },
+  { x: 8, y: 52, size: 19, height: 56, tilt: 3, bend: 0.45, color: 'cream', shape: 'daisy' },
+  { x: 13, y: 42, size: 20, height: 68, tilt: -4, bend: 0.48, color: 'lilac', shape: 'spike' },
+  { x: 17, y: 48, size: 21, height: 57, tilt: 2, bend: 0.39, color: 'blue', shape: 'bell' },
+  { x: 22, y: 34, size: 20, height: 70, tilt: 3, bend: 0.35, color: 'gold', shape: 'cup' },
+  { x: 26, y: 43, size: 24, height: 76, tilt: -5, bend: 0.46, color: 'peach', shape: 'poppy' },
+  { x: 30, y: 37, size: 19, height: 65, tilt: 2, bend: 0.54, color: 'cream', shape: 'daisy' },
+  { x: 34, y: 47, size: 19, height: 57, tilt: 4, bend: 0.36, color: 'lilac', shape: 'spike' },
+  { x: 39, y: 44, size: 21, height: 73, tilt: -3, bend: 0.49, color: 'gold', shape: 'cup' },
+  { x: 44, y: 49, size: 18, height: 50, tilt: 4, bend: 0.43, color: 'blue', shape: 'bell' },
+  { x: 56, y: 49, size: 20, height: 58, tilt: -2, bend: 0.36, color: 'cream', shape: 'daisy' },
+  { x: 61, y: 42, size: 21, height: 63, tilt: 5, bend: 0.44, color: 'blue', shape: 'bell' },
+  { x: 66, y: 37, size: 23, height: 73, tilt: -4, bend: 0.49, color: 'peach', shape: 'poppy' },
+  { x: 70, y: 44, size: 18, height: 57, tilt: 3, bend: 0.38, color: 'cream', shape: 'daisy' },
+  { x: 75, y: 33, size: 19, height: 72, tilt: 2, bend: 0.36, color: 'lilac', shape: 'spike' },
+  { x: 80, y: 43, size: 22, height: 70, tilt: -4, bend: 0.5, color: 'gold', shape: 'cup' },
+  { x: 84, y: 38, size: 23, height: 60, tilt: -3, bend: 0.42, color: 'cream', shape: 'daisy' },
+  { x: 89, y: 47, size: 20, height: 65, tilt: 2, bend: 0.48, color: 'blue', shape: 'bell' },
+  { x: 93, y: 53, size: 20, height: 54, tilt: -3, bend: 0.39, color: 'peach', shape: 'poppy' },
+  { x: 7, y: 77, size: 28, height: 83, tilt: -5, bend: 0.4, color: 'gold', shape: 'cup' },
+  { x: 10, y: 71, size: 31, height: 117, tilt: -4, bend: 0.54, color: 'lilac', shape: 'spike' },
+  { x: 13, y: 75, size: 45, height: 148, tilt: 6, bend: 0.38, color: 'cream', shape: 'daisy' },
+  { x: 16, y: 78, size: 35, height: 115, tilt: -1, bend: 0.64, color: 'peach', shape: 'poppy' },
+  { x: 19, y: 72, size: 29, height: 98, tilt: 5, bend: 0.51, color: 'blue', shape: 'bell' },
+  { x: 22, y: 76, size: 35, height: 132, tilt: -5, bend: 0.62, color: 'gold', shape: 'cup' },
+  { x: 25, y: 73, size: 31, height: 134, tilt: 0, bend: 0.33, color: 'lilac', shape: 'spike' },
+  { x: 28, y: 79, size: 42, height: 118, tilt: 5, bend: 0.52, color: 'cream', shape: 'daisy' },
+  { x: 31, y: 70, size: 33, height: 111, tilt: -6, bend: 0.58, color: 'blue', shape: 'bell' },
+  { x: 34, y: 76, size: 48, height: 166, tilt: -3, bend: 0.45, color: 'peach', shape: 'poppy' },
+  { x: 37, y: 73, size: 28, height: 129, tilt: 4, bend: 0.56, color: 'lilac', shape: 'spike' },
+  { x: 64, y: 77, size: 42, height: 138, tilt: -4, bend: 0.38, color: 'cream', shape: 'daisy' },
+  { x: 67, y: 80, size: 29, height: 93, tilt: 1, bend: 0.54, color: 'gold', shape: 'cup' },
+  { x: 70, y: 74, size: 37, height: 120, tilt: 4, bend: 0.46, color: 'blue', shape: 'bell' },
+  { x: 73, y: 78, size: 43, height: 152, tilt: -4, bend: 0.59, color: 'cream', shape: 'daisy' },
+  { x: 76, y: 73, size: 34, height: 124, tilt: 6, bend: 0.45, color: 'lilac', shape: 'spike' },
+  { x: 79, y: 78, size: 40, height: 117, tilt: -2, bend: 0.62, color: 'peach', shape: 'poppy' },
+  { x: 82, y: 71, size: 31, height: 111, tilt: 3, bend: 0.43, color: 'blue', shape: 'bell' },
+  { x: 85, y: 76, size: 43, height: 137, tilt: -3, bend: 0.54, color: 'gold', shape: 'cup' },
+  { x: 88, y: 73, size: 33, height: 119, tilt: 5, bend: 0.39, color: 'lilac', shape: 'spike' },
+  { x: 91, y: 78, size: 36, height: 116, tilt: -3, bend: 0.56, color: 'peach', shape: 'poppy' },
+  { x: 94, y: 77, size: 29, height: 82, tilt: 2, bend: 0.4, color: 'cream', shape: 'daisy' },
+  { x: 6, y: 87, size: 28, height: 60, tilt: 5, bend: 0.59, color: 'cream', shape: 'daisy' },
+  { x: 12, y: 89, size: 33, height: 80, tilt: -6, bend: 0.42, color: 'peach', shape: 'poppy' },
+  { x: 16, y: 87, size: 26, height: 70, tilt: 2, bend: 0.36, color: 'gold', shape: 'cup' },
+  { x: 21, y: 88, size: 35, height: 84, tilt: 2, bend: 0.58, color: 'cream', shape: 'daisy' },
+  { x: 26, y: 89, size: 28, height: 64, tilt: -2, bend: 0.48, color: 'blue', shape: 'bell' },
+  { x: 30, y: 88, size: 34, height: 77, tilt: -4, bend: 0.59, color: 'gold', shape: 'cup' },
+  { x: 34, y: 88, size: 31, height: 96, tilt: 4, bend: 0.41, color: 'lilac', shape: 'spike' },
+  { x: 38, y: 89, size: 40, height: 97, tilt: 3, bend: 0.54, color: 'peach', shape: 'poppy' },
+  { x: 62, y: 87, size: 28, height: 67, tilt: -2, bend: 0.42, color: 'cream', shape: 'daisy' },
+  { x: 68, y: 89, size: 37, height: 92, tilt: 2, bend: 0.51, color: 'gold', shape: 'cup' },
+  { x: 73, y: 88, size: 28, height: 77, tilt: -3, bend: 0.43, color: 'blue', shape: 'bell' },
+  { x: 79, y: 89, size: 30, height: 74, tilt: 2, bend: 0.57, color: 'lilac', shape: 'spike' },
+  { x: 84, y: 88, size: 36, height: 89, tilt: 1, bend: 0.45, color: 'peach', shape: 'poppy' },
+  { x: 89, y: 89, size: 32, height: 71, tilt: -4, bend: 0.63, color: 'cream', shape: 'daisy' },
+  { x: 94, y: 88, size: 28, height: 67, tilt: -2, bend: 0.5, color: 'gold', shape: 'cup' },
+  { x: 4, y: 81, size: 25, height: 69, tilt: 4, bend: 0.4, color: 'cream', shape: 'daisy' },
+  { x: 11, y: 82, size: 29, height: 92, tilt: 3, bend: 0.46, color: 'blue', shape: 'bell' },
+  { x: 24, y: 69, size: 31, height: 128, tilt: -5, bend: 0.45, color: 'peach', shape: 'poppy' },
+  { x: 33, y: 71, size: 30, height: 137, tilt: 5, bend: 0.52, color: 'lilac', shape: 'spike' },
+  { x: 68, y: 71, size: 32, height: 132, tilt: 5, bend: 0.43, color: 'gold', shape: 'cup' },
+  { x: 77, y: 82, size: 27, height: 85, tilt: -3, bend: 0.55, color: 'cream', shape: 'daisy' },
+  { x: 90, y: 70, size: 29, height: 116, tilt: -4, bend: 0.51, color: 'lilac', shape: 'spike' },
+  { x: 96, y: 81, size: 24, height: 71, tilt: -4, bend: 0.42, color: 'gold', shape: 'cup' },
+  { x: 41, y: 89, size: 21, height: 62, tilt: 3, bend: 0.32, color: 'blue', shape: 'bell' },
+  { x: 59, y: 89, size: 24, height: 59, tilt: 4, bend: 0.39, color: 'peach', shape: 'poppy' },
 ];
 
 const homeProjects = [aboutProject, ...projects];
@@ -96,55 +124,6 @@ const villageScenes = [
       <span class="home-welcome-hill home-welcome-hill--front" aria-hidden="true"></span>
     </section>
 
-    <section class="home-garden" aria-labelledby="garden-title" data-home-garden>
-      <div class="home-garden-inner">
-        <div class="home-garden-bed" data-garden-bed>
-          <div class="home-garden-grass" aria-hidden="true">
-            <span style="--grass-x:9%;--grass-y:85%;--grass-angle:-12deg"></span>
-            <span style="--grass-x:22%;--grass-y:92%;--grass-angle:8deg"></span>
-            <span style="--grass-x:28%;--grass-y:78%;--grass-angle:-24deg"></span>
-            <span style="--grass-x:41%;--grass-y:95%;--grass-angle:18deg"></span>
-            <span style="--grass-x:56%;--grass-y:92%;--grass-angle:-13deg"></span>
-            <span style="--grass-x:70%;--grass-y:84%;--grass-angle:4deg"></span>
-            <span style="--grass-x:76%;--grass-y:96%;--grass-angle:20deg"></span>
-            <span style="--grass-x:90%;--grass-y:86%;--grass-angle:-16deg"></span>
-          </div>
-          <div class="home-garden-flowers" data-garden-flowers aria-hidden="true">
-            {gardenSeeds.map((seed, index) => (
-              <span
-                class={`garden-flower garden-flower--${seed.color} garden-flower--${seed.shape}`}
-                data-garden-seed
-                style={`--flower-x:${seed.x}%;--flower-y:${seed.y}%;--flower-size:${seed.size}px;--flower-height:${seed.height}px;--flower-tilt:${seed.tilt}deg;--flower-bend:${seed.bend};--stem-direction:${seed.tilt < 0 ? -1 : 1};--bloom-delay:${index * 36}ms`}
-              >
-                <span class="garden-flower-stem">
-                  <i class="garden-flower-leaf"></i>
-                  <i class="garden-flower-leaf"></i>
-                  <i class="garden-flower-leaf"></i>
-                </span>
-                <span class="garden-flower-head"></span>
-              </span>
-            ))}
-          </div>
-          <button class="home-garden-button" type="button" aria-label="在草地上种一朵花" aria-describedby="garden-instruction" data-garden-button hidden></button>
-        </div>
-        <div class="home-garden-copy">
-          <h2 id="garden-title">一小片会开花的草地</h2>
-          <p id="garden-instruction" data-garden-instruction hidden>点一下花丛里的空地，就能在那里再种一朵花。</p>
-        </div>
-        <span class="home-garden-status" data-garden-status role="status"></span>
-        <template data-flower-template>
-          <span class="garden-flower garden-flower--planted">
-            <span class="garden-flower-stem">
-              <i class="garden-flower-leaf"></i>
-              <i class="garden-flower-leaf"></i>
-              <i class="garden-flower-leaf"></i>
-            </span>
-            <span class="garden-flower-head"></span>
-          </span>
-        </template>
-      </div>
-    </section>
-    <script src="../scripts/home-garden.ts"></script>
   </div>
   <div
     class="home-background-details"
@@ -170,39 +149,73 @@ const villageScenes = [
     <span class="home-background-flower" style="--detail-x:95%;--detail-y:89.4%;--detail-size:17px;--detail-tilt:10deg;--detail-hue:173deg"></span>
     <span class="home-background-butterfly" style="--detail-x:7%;--detail-y:94.1%;--detail-size:22px;--detail-tilt:-18deg;--detail-hue:0deg"></span>
   </div>
-  <figure class="home-sunbathing" data-sunbathing style={`${accentArt};--meadow-art:url(${meadowArt})`}>
-    <span class="home-background-butterfly home-sunbathing-detail" style="--detail-x:29%;--detail-y:-8%;--detail-size:23px;--detail-tilt:-24deg;--detail-hue:19deg" aria-hidden="true"></span>
-    <span class="home-background-flower home-sunbathing-detail" style="--detail-x:62%;--detail-y:calc(100% + 28px);--detail-size:20px;--detail-tilt:-8deg;--detail-hue:19deg" aria-hidden="true"></span>
-    <img
-      class="home-sunbathing-meadow"
-      src={meadowArt}
-      width="1200"
-      height="400"
-      loading="lazy"
-      decoding="async"
-      alt=""
-    />
-    <span class="home-sun" aria-hidden="true"></span>
-    <span class="home-meadow-light" aria-hidden="true"></span>
-    <div class="home-sunbathing-character">
+  <section class="home-garden" aria-labelledby="garden-title" data-home-garden>
+    <h2 class="home-garden-title" id="garden-title">一小片会开花的草地</h2>
+    <figure class="home-sunbathing" data-sunbathing style={`${accentArt};--meadow-art:url(${meadowArt})`}>
+      <span class="home-background-butterfly home-sunbathing-detail" style="--detail-x:29%;--detail-y:-8%;--detail-size:23px;--detail-tilt:-24deg;--detail-hue:19deg" aria-hidden="true"></span>
       <img
-        class="home-sunbathing-sheep"
-        src={withBase('/images/lazy-sheep/sunbathing-grass.webp')}
-        width="900"
-        height="600"
+        class="home-sunbathing-meadow"
+        src={meadowArt}
+        width="1200"
+        height="400"
         loading="lazy"
         decoding="async"
-        alt="戴着向日葵墨镜的懒羊羊躺在草地上晒太阳"
+        alt=""
       />
-      <span class="home-sunbathing-glint" aria-hidden="true"></span>
-    </div>
-    {['left', 'right'].map(side => (
-      <div class={`home-sunbathing-grass home-sunbathing-grass--${side}`} aria-hidden="true">
-        <i></i><i></i><i></i><i></i><i></i><i></i>
+      <span class="home-sun" aria-hidden="true"></span>
+      <span class="home-meadow-light" aria-hidden="true"></span>
+      <div class="home-garden-bed" data-garden-bed>
+        <div class="home-garden-flowers" data-garden-flowers aria-hidden="true">
+          {gardenSeeds.map((seed, index) => (
+            <span
+              class={`garden-flower garden-flower--${seed.color} garden-flower--${seed.shape}`}
+              data-garden-seed
+              style={`--flower-x:${seed.x}%;--flower-y:${seed.y}%;--flower-size:${seed.size}px;--flower-height:${seed.height}px;--flower-tilt:${seed.tilt}deg;--flower-bend:${seed.bend};--stem-direction:${seed.tilt < 0 ? -1 : 1};--bloom-delay:${index * 28}ms`}
+            >
+              <span class="garden-flower-stem">
+                <i class="garden-flower-leaf"></i>
+                <i class="garden-flower-leaf"></i>
+                <i class="garden-flower-leaf"></i>
+              </span>
+              <span class="garden-flower-head"></span>
+            </span>
+          ))}
+        </div>
+        <button class="home-garden-button" type="button" aria-label="在草地上种一朵花" aria-describedby="garden-instruction" data-garden-button hidden></button>
       </div>
-    ))}
-    <span class="home-background-butterfly home-sunbathing-visitor" aria-hidden="true"></span>
-  </figure>
+      <div class="home-sunbathing-character">
+        <img
+          class="home-sunbathing-sheep"
+          src={withBase('/images/lazy-sheep/sunbathing-grass.webp')}
+          width="900"
+          height="600"
+          loading="lazy"
+          decoding="async"
+          alt="戴着向日葵墨镜的懒羊羊躺在草地上晒太阳"
+        />
+        <span class="home-sunbathing-glint" aria-hidden="true"></span>
+      </div>
+      {['left', 'right'].map(side => (
+        <div class={`home-sunbathing-grass home-sunbathing-grass--${side}`} aria-hidden="true">
+          <i></i><i></i><i></i><i></i><i></i><i></i>
+        </div>
+      ))}
+      <span class="home-background-butterfly home-sunbathing-visitor" aria-hidden="true"></span>
+      <p class="home-garden-hint" id="garden-instruction" data-garden-instruction hidden>点点草地，种朵花吧。</p>
+    </figure>
+    <span class="home-garden-status" data-garden-status role="status"></span>
+    <template data-flower-template>
+      <span class="garden-flower garden-flower--planted">
+        <span class="garden-flower-stem">
+          <i class="garden-flower-leaf"></i>
+          <i class="garden-flower-leaf"></i>
+          <i class="garden-flower-leaf"></i>
+        </span>
+        <span class="garden-flower-head"></span>
+      </span>
+    </template>
+  </section>
+  <script src="../scripts/home-garden.ts"></script>
   <script src="../scripts/home-sunbathing.ts"></script>
   <section id="articles" class="sheep-portfolio container" aria-labelledby="works-title">
     <div class="pasture-section-heading">

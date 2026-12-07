@@ -40,7 +40,7 @@ if (scene) {
     const descent = Math.max(0, (progress - .53) / .47);
     const fade = Math.max(0, (progress - .67) / .33);
     const sunX = 13 + progress * 75;
-    const sunY = 17 - Math.sin(Math.PI * progress) * 11 + 63 * descent ** 2.65;
+    const sunY = 2 - Math.sin(Math.PI * progress) * 11 + 78 * descent ** 2.65;
     const opacity = Math.max(0, 1 - fade * fade * (3 - 2 * fade));
     const shine = Math.max(0, 1 - Math.abs(progress - .505) / .061) ** 1.3;
 

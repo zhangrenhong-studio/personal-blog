@@ -14,7 +14,7 @@ if (bed && button && flowers && template && instruction && gardenStatus) {
     { color: 'cream', shape: 'daisy', name: '奶白色' },
     { color: 'blue', shape: 'bell', name: '浅蓝色' },
   ];
-  const buttonPositions = [[17, 84], [37, 64], [56, 79], [72, 87], [86, 73]];
+  const buttonPositions = [[15, 79], [77, 42], [28, 42], [69, 85], [86, 73]];
   let count = 0;
 
   button.hidden = false;
@@ -25,8 +25,8 @@ if (bed && button && flowers && template && instruction && gardenStatus) {
     if (!area.width || !area.height) return;
 
     const [defaultX, defaultY] = buttonPositions[count % buttonPositions.length];
-    const x = event.detail === 0 ? defaultX : Math.max(5, Math.min(95, (event.clientX - area.left) / area.width * 100));
-    const y = event.detail === 0 ? defaultY : Math.max(43, Math.min(94, (event.clientY - area.top) / area.height * 100));
+    const x = event.detail === 0 ? defaultX : Math.max(3, Math.min(97, (event.clientX - area.left) / area.width * 100));
+    const y = event.detail === 0 ? defaultY : Math.max(22, Math.min(91, (event.clientY - area.top) / area.height * 100));
     const variety = varieties[count % varieties.length];
     const flower = template.content.firstElementChild?.cloneNode(true);
     if (!(flower instanceof HTMLElement)) return;
